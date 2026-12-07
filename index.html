@@ -1,0 +1,3143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FreightWay — Har Wapsi Mein Asli Bachat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen pb-24">
+
+  <!-- 2-Step Fleet Owner Login & Onboarding Screen (First Visit) -->
+  <section id="onboarding-screen" class="hidden min-h-screen bg-slate-100 pb-12">
+    <div class="bg-[#075E54] text-white px-4 pt-6 pb-8 shadow-md">
+      <div class="max-w-xl mx-auto space-y-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-[#25D366] text-[#075E54] flex items-center justify-center font-extrabold text-base shadow-sm">
+            FW
+          </div>
+          <div>
+            <h1 class="text-lg font-extrabold tracking-tight leading-tight">FreightWay</h1>
+            <p class="text-xs text-emerald-100 font-medium">Har Wapsi Mein Asli Bachat • Small Fleet Backhaul Agent</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-xl mx-auto px-4 -mt-4 space-y-4">
+      <!-- 2-Step Onboarding Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <h2 id="ob-step-title" class="text-sm font-extrabold text-slate-800">Step 1 of 2 — Owner &amp; Main Office</h2>
+          <div class="flex items-center gap-1.5">
+            <span id="ob-dot-1" class="w-6 h-1.5 rounded-full bg-[#075E54]"></span>
+            <span id="ob-dot-2" class="w-6 h-1.5 rounded-full bg-slate-300"></span>
+          </div>
+        </div>
+
+        <!-- Step 1: Owner & Main Office -->
+        <div id="ob-step-1" class="p-4 space-y-3.5">
+          <label class="block">
+            <span class="text-xs font-bold text-slate-700">Owner Name *</span>
+            <input id="ob-owner-name" type="text" placeholder="e.g. Ramesh Reddy" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </label>
+
+          <label class="block">
+            <span class="text-xs font-bold text-slate-700">Mobile Number *</span>
+            <div class="mt-1 flex rounded-xl border border-slate-300 bg-slate-50 overflow-hidden focus-within:ring-2 focus-within:ring-emerald-600 focus-within:bg-white">
+              <span class="px-3 py-2.5 bg-slate-200/70 text-slate-700 text-sm font-bold border-r border-slate-300">+91</span>
+              <input id="ob-mobile" type="tel" maxlength="12" placeholder="98480 12345" class="w-full bg-transparent px-3 py-2.5 text-sm font-semibold focus:outline-none" />
+            </div>
+          </label>
+
+          <label class="block">
+            <span class="text-xs font-bold text-slate-700">Transport Company Name <span class="text-slate-400 font-normal">(optional)</span></span>
+            <input id="ob-transport-name" type="text" placeholder="e.g. Ramesh Transport" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </label>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block">
+              <span class="text-xs font-bold text-slate-700">Main Office / Home Base</span>
+              <select id="ob-home-base" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Pune">Pune</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Solapur">Solapur</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="text-xs font-bold text-slate-700">Preferred Language</span>
+              <select id="ob-language" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Hinglish">Hinglish</option>
+                <option value="English">English</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Hindi">Hindi</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="ob-next-btn" type="button" class="w-full min-h-[48px] rounded-xl bg-[#075E54] hover:bg-emerald-800 text-white text-sm font-extrabold shadow-sm transition">
+            Next: Add Your Fleet →
+          </button>
+        </div>
+
+        <!-- Step 2: Add Your Fleet -->
+        <div id="ob-step-2" class="hidden p-4 space-y-4">
+          <label class="block">
+            <span class="text-xs font-bold text-slate-700">Number of Trucks in Fleet (1–25)</span>
+            <input id="ob-fleet-size" type="number" min="1" max="25" value="1" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </label>
+
+          <!-- Added Trucks List -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-700 uppercase tracking-wide">Your Trucks (<span id="ob-truck-count">0</span>)</span>
+            </div>
+            <div id="ob-trucks-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Quick Add Truck Box -->
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-2.5">
+            <div class="text-xs font-extrabold text-slate-700">+ Add Truck</div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="block col-span-2 sm:col-span-1">
+                <span class="text-[11px] font-semibold text-slate-600">Registration Number *</span>
+                <input id="ob-truck-num" type="text" placeholder="e.g. KA 01 AB 1234" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold uppercase focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </label>
+              <label class="block col-span-2 sm:col-span-1">
+                <span class="text-[11px] font-semibold text-slate-600">Truck Model Preset</span>
+                <select id="ob-truck-model" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <option value="Ashok Leyland AVTR 2820">Ashok Leyland AVTR 2820</option>
+                  <option value="Ashok Leyland Ecomet 1615 HE">Ashok Leyland Ecomet 1615 HE</option>
+                  <option value="Tata Ultra 1918.T">Tata Ultra 1918.T</option>
+                  <option value="Ashok Leyland Partner 6 Tyre">Ashok Leyland Partner 6 Tyre</option>
+                </select>
+              </label>
+              <label class="block">
+                <span class="text-[11px] font-semibold text-slate-600">Body Type</span>
+                <input id="ob-truck-type" type="text" value="10-Tyre Open" readonly class="mt-0.5 w-full rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-2 text-xs font-bold text-slate-700" />
+              </label>
+              <label class="block">
+                <span class="text-[11px] font-semibold text-slate-600">Max Payload (Tons)</span>
+                <input id="ob-truck-payload" type="number" step="0.1" value="17.5" readonly class="mt-0.5 w-full rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-2 text-xs font-bold text-slate-700" />
+              </label>
+              <label class="block">
+                <span class="text-[11px] font-semibold text-slate-600">Mileage (km/L)</span>
+                <input id="ob-truck-mileage" type="number" step="0.1" min="1" value="4.0" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </label>
+              <label class="block">
+                <span class="text-[11px] font-semibold text-slate-600">Starting Location</span>
+                <select id="ob-truck-city" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <option value="__BASE__">At Base (Home)</option>
+                  <option value="Pune">Empty in Pune</option>
+                  <option value="Solapur">Empty in Solapur</option>
+                  <option value="Bengaluru">Empty in Bengaluru</option>
+                  <option value="Mumbai">Empty in Mumbai</option>
+                  <option value="Hyderabad">Empty in Hyderabad</option>
+                </select>
+              </label>
+              <label class="block col-span-2">
+                <span class="text-[11px] font-semibold text-slate-600">Min Profit Floor (₹/km)</span>
+                <input id="ob-truck-floor" type="number" step="1" min="1" value="18" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </label>
+            </div>
+            <button id="ob-add-truck-btn" type="button" class="w-full py-2 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-extrabold transition">
+              + Add Truck to List
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button id="ob-back-btn" type="button" class="col-span-1 min-h-[48px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">
+              ← Back
+            </button>
+            <button id="ob-finish-btn" type="button" class="col-span-2 min-h-[48px] rounded-xl bg-[#075E54] hover:bg-emerald-800 text-white text-sm font-extrabold shadow-sm">
+              Start Return-Load Agent ✓
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Logged-In App Shell -->
+  <div id="app-shell" class="hidden">
+
+  <!-- Cement Grey Top Header -->
+  <header class="sticky top-0 z-30 bg-[#4B5563] text-white shadow-md">
+    <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#1F2937] text-amber-400 border border-slate-500/50 flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
+          FW
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-none truncate">
+            FreightWay — Har Wapsi Mein Asli Bachat
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Judge's X-Ray Toggle (OFF by default) -->
+        <label class="flex items-center gap-1.5 cursor-pointer bg-[#1F2937] px-2 py-1.5 rounded-full border border-slate-500/60 select-none">
+          <span class="text-[10px] sm:text-[11px] font-semibold text-slate-100 whitespace-nowrap">Judge's X-Ray (SIE)</span>
+          <input id="xray-toggle" type="checkbox" class="sr-only peer" />
+          <div class="relative w-8 h-4 bg-[#4B5563] rounded-full peer peer-checked:bg-cyan-400 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+        </label>
+        <button id="profile-btn" type="button" class="px-2.5 py-1.5 rounded-full bg-[#1F2937]/80 hover:bg-[#1F2937] border border-slate-500/50 text-[10px] sm:text-[11px] font-bold text-white whitespace-nowrap transition">
+          Profile / Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Multi-Truck Owner, Header Switcher & Today's Fleet Bachat Strip -->
+    <div id="fleet-bar" class="bg-[#374151] border-t border-slate-600/70">
+      <div class="max-w-2xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <span id="fleet-owner-badge" class="text-base font-semibold text-white border border-slate-500/60 bg-slate-800/40 px-3 py-1 rounded-lg truncate">
+          Ramesh Transport • Home: Hyderabad
+        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <select id="truck-select" aria-label="Switch active truck" class="bg-[#1F2937] text-slate-100 border border-slate-500/60 rounded-lg px-2 py-1 text-[11px] font-bold focus:outline-none">
+          </select>
+          <span id="todays-bachat-badge" class="px-2.5 py-0.5 rounded-full bg-[#16A34A] text-white font-extrabold tabular-nums shadow-sm">
+            Today's Fleet Bachat: ₹0
+          </span>
+          <button id="reset-demo-header-btn" type="button" class="px-2 py-0.5 rounded-full bg-[#1F2937]/80 hover:bg-[#1F2937] border border-slate-500/50 text-slate-100 font-bold text-[10px] transition">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dark SIE Telemetry Bar (Hidden until Judge's X-Ray is ON) -->
+    <div id="xray-bar" class="hidden bg-slate-950 text-slate-100 border-t border-slate-800">
+      <div class="max-w-2xl mx-auto px-4 py-2.5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div class="flex items-center gap-1.5 font-mono text-cyan-300 font-semibold">
+            <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span>GLM-OCR → GLiNER → BGE-Reranker → Groq</span>
+          </div>
+          <span id="xray-mode-badge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">
+            checking...
+          </span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center bg-slate-900/90 rounded-lg p-2 border border-slate-800 font-mono">
+          <div>
+            <div class="text-[10px] text-slate-400 uppercase">SIE Calls</div>
+            <div id="xray-calls" class="text-sm font-bold text-white tabular-nums">0</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400 uppercase">Est. Cost</div>
+            <div id="xray-cost" class="text-sm font-bold text-emerald-400 tabular-nums">$0.0000</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400 uppercase">Latency</div>
+            <div id="xray-latency" class="text-sm font-bold text-amber-300 tabular-nums">0 ms</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-3.5 pt-4 space-y-4">
+
+    <!-- 0. Top Fleet ROI KPI Strip -->
+    <section id="fleet-roi-kpi-strip" class="grid grid-cols-3 gap-2">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 px-3 py-2.5">
+        <div class="text-[10px] font-extrabold uppercase tracking-wide text-slate-500">Empty Km Avoided</div>
+        <div id="kpi-empty-km" class="text-sm sm:text-base font-black text-slate-900 tabular-nums mt-0.5">0 km</div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-emerald-200 px-3 py-2.5">
+        <div class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-700">Today's Bachat</div>
+        <div id="kpi-total-bachat" class="text-sm sm:text-base font-black text-emerald-700 tabular-nums mt-0.5">₹0</div>
+      </div>
+      <div id="kpi-khali-card" class="bg-white rounded-2xl shadow-sm border border-amber-200 px-3 py-2.5">
+        <div id="kpi-khali-label" class="text-[10px] font-extrabold uppercase tracking-wide text-amber-800">Khali Gaadi</div>
+        <div id="kpi-khali-gaadi" class="text-sm sm:text-base font-black text-amber-800 tabular-nums mt-0.5">0 Khali</div>
+        <div id="kpi-khali-sub" class="text-[10px] font-bold text-amber-700/80 mt-0.5">Load dhundho</div>
+      </div>
+    </section>
+
+    <!-- 1. Compact Horizontal Truck Selector Bar -->
+    <section id="my-fleet-section" class="space-y-2.5">
+      <div class="flex items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2 min-w-0">
+          <h2 id="my-fleet-heading" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">My Fleet (3 Trucks)</h2>
+          <button id="open-add-truck-btn" type="button" class="px-2.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shadow-sm transition whitespace-nowrap">
+            + Add Truck
+          </button>
+        </div>
+        <span id="my-fleet-active-route" class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full shrink-0">
+          Pune → Hyderabad
+        </span>
+      </div>
+      <div id="fleet-tabs-row" class="flex flex-nowrap overflow-x-auto gap-3 pb-2 no-scrollbar"></div>
+
+      <!-- 2. Dedicated Active Truck Summary Panel -->
+      <div id="active-truck-panel" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4"></div>
+    </section>
+
+    <!-- 3B. Context View: Secondary AT_BASE Dispatch Strip or ON_TRIP Pre-Arrival Card -->
+    <div id="view-idle-trip" class="hidden"></div>
+
+    <!-- 3A. Context View: AT_BASE / EMPTY (Loss Alert + Settings + Ingest + Ranked Loads) -->
+    <div id="view-empty" class="space-y-4">
+      <!-- Empty Return Loss vs Best Loaded Return Alert Strip -->
+      <div id="empty-vs-loaded-strip" class="hidden rounded-2xl border border-amber-300 bg-gradient-to-r from-rose-50 via-amber-50 to-emerald-50 p-3.5 shadow-sm"></div>
+
+      <!-- Fleet Cost Floor Summary & Settings -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="px-4 py-3 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div id="settings-truck-label" class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Aapki Gaadi Ka Hisab</div>
+          <div id="settings-summary" class="text-sm font-bold text-slate-800 leading-snug mt-0.5">
+            4.0 km/L • Diesel ₹98.55 • Toll ₹2,285 • Bhatta ₹1,500 • Floor ₹18/km
+          </div>
+        </div>
+        <button id="toggle-settings-btn" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          Badlo
+        </button>
+      </div>
+
+      <div id="bhatta-auto-alert" class="hidden border-t border-amber-200 bg-amber-50/95 px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
+        <span id="bhatta-auto-alert-text" class="font-semibold text-amber-950"></span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="bhatta-edit-btn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold transition">
+            Badlo / Edit
+          </button>
+          <button id="bhatta-dismiss-btn" type="button" aria-label="Dismiss" class="px-1.5 py-1 rounded-lg text-amber-800 hover:bg-amber-200/70 font-bold">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <form id="settings-form" class="hidden border-t border-slate-100 px-4 py-3 bg-slate-50/70 space-y-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <label class="block">
+            <span class="text-[11px] font-semibold text-slate-600">Mileage (km/L)</span>
+            <input id="inp-mileage" type="number" step="0.1" min="1" value="4.0" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </label>
+          <label class="block">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-semibold text-slate-600">Diesel (₹/L)</span>
+              <span id="badge-diesel" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">Auto / Live</span>
+            </div>
+            <input id="inp-diesel" type="number" step="0.01" min="50" value="98.55" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </label>
+          <label class="block">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-semibold text-slate-600">Toll (₹) <span id="hisab-axle-label" class="text-[10px] text-slate-400"></span></span>
+              <span id="badge-toll" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">Auto / Live</span>
+            </div>
+            <input id="inp-toll" type="number" step="1" min="0" value="2285" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </label>
+          <label class="block">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-semibold text-slate-600">Bhatta (₹) <span id="hisab-bhatta-days-label" class="text-[10px] text-slate-400"></span></span>
+              <span id="badge-bhatta" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">Auto</span>
+            </div>
+            <input id="inp-bhatta" type="number" step="50" min="0" value="1500" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </label>
+          <label class="block col-span-2 sm:col-span-2">
+            <span class="text-[11px] font-semibold text-slate-600">Min Asli Bachat Floor (₹/km)</span>
+            <input id="inp-floor" type="number" step="1" min="1" value="18" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </label>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#075E54] hover:bg-emerald-800 text-white text-sm font-bold transition shadow-sm">
+          Hisab Update Karo
+        </button>
+      </form>
+    </section>
+
+    <!-- Add WhatsApp Load (Text, Screenshot Photo, or Voice Note) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-extrabold text-slate-800">Naya WhatsApp Load Check Karo</h2>
+        <div class="flex bg-slate-100 p-0.5 rounded-xl text-xs font-bold">
+          <button id="tab-text-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white text-emerald-800 shadow-sm">Message</button>
+          <button id="tab-img-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-slate-600">Photo / Card</button>
+          <button id="tab-voice-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-slate-600">Voice Note</button>
+        </div>
+      </div>
+
+      <!-- Text Ingest Tab -->
+      <div id="ingest-text-panel" class="space-y-2.5">
+        <textarea id="whatsapp-text-input" rows="2" placeholder="WhatsApp message paste karo... (jaise: Pune to Hyderabad 16T Open, Bhaada 28,500, 15km pickup, 3 days cash)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+        <button id="ingest-text-btn" type="button" class="w-full min-h-[46px] rounded-xl bg-[#128C7E] hover:bg-[#075E54] text-white text-sm font-extrabold shadow-sm transition flex items-center justify-center gap-2">
+          <span>Analyze / Extract Load</span>
+        </button>
+      </div>
+
+      <!-- Image Ingest Tab -->
+      <div id="ingest-img-panel" class="hidden space-y-2.5">
+        <label class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-xl p-4 bg-slate-50 hover:bg-emerald-50/40 hover:border-emerald-500 cursor-pointer transition text-center">
+          <span class="text-sm font-bold text-slate-700">WhatsApp Screenshot ya Rate Card Upload Karo</span>
+          <span id="selected-file-name" class="text-xs text-slate-500 mt-1">PNG, JPG, WEBP supported</span>
+          <input id="whatsapp-img-input" type="file" accept="image/*" class="sr-only" />
+        </label>
+        <button id="ingest-img-btn" type="button" class="w-full min-h-[46px] rounded-xl bg-[#128C7E] hover:bg-[#075E54] text-white text-sm font-extrabold shadow-sm transition">
+          Photo Padho &amp; Margin Check Karo
+        </button>
+      </div>
+
+      <!-- Voice Note Ingest Tab -->
+      <div id="ingest-voice-panel" class="hidden space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-xl p-3.5 bg-slate-50 hover:bg-emerald-50/40 hover:border-emerald-500 cursor-pointer transition text-center">
+            <span class="text-xs font-extrabold text-slate-700">Upload Voice Note</span>
+            <span id="selected-voice-name" class="text-[11px] text-slate-500 mt-0.5">.ogg, .mp3, .wav, .m4a</span>
+            <input id="whatsapp-voice-input" type="file" accept=".ogg,.mp3,.wav,.m4a,.webm,audio/*" class="sr-only" />
+          </label>
+          <button id="voice-record-btn" type="button" class="flex flex-col items-center justify-center rounded-xl border-2 border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100 p-3.5 text-center transition">
+            <span id="voice-record-label" class="text-xs font-extrabold text-emerald-900">🎙️ Record Mic</span>
+            <span id="voice-record-sub" class="text-[11px] font-semibold text-emerald-700 mt-0.5">Speak Hinglish / Kannada / Marathi</span>
+          </button>
+        </div>
+        <button id="ingest-voice-btn" type="button" class="w-full min-h-[46px] rounded-xl bg-[#128C7E] hover:bg-[#075E54] text-white text-sm font-extrabold shadow-sm transition">
+          Transcribe &amp; Check Voice Load
+        </button>
+      </div>
+
+      <!-- Whisper Voice Transcript Preview -->
+      <div id="voice-transcript-box" class="hidden rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-2 space-y-0.5">
+        <div class="text-[10px] font-extrabold uppercase tracking-wide text-indigo-700">Groq Whisper Transcript</div>
+        <div id="voice-transcript-text" class="text-xs font-semibold text-slate-900 italic"></div>
+      </div>
+
+      <div id="auto-switch-banner" class="hidden text-xs rounded-xl px-3 py-2 font-bold bg-sky-50 text-sky-900 border border-sky-200"></div>
+      <div id="ingest-feedback" class="hidden text-xs rounded-xl px-3 py-2 font-medium"></div>
+    </section>
+
+    <!-- Ranked Load Board Header -->
+    <div class="flex items-center justify-between px-1">
+      <div class="flex items-center gap-2">
+        <h2 id="load-board-heading" class="text-base font-extrabold text-slate-800">Return Loads</h2>
+        <span id="load-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tabular-nums">0</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="reset-loads-btn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">
+          Reset Demo
+        </button>
+        <button id="refresh-loads-btn" type="button" class="text-xs font-bold text-[#075E54] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+          Refresh
+        </button>
+      </div>
+    </div>
+
+      <!-- Load Cards Container -->
+      <section id="loads-container" class="space-y-4">
+        <div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-500 shadow-sm border border-slate-200">
+          Loads calculate ho rahe hain...
+        </div>
+      </section>
+    </div>
+
+    <!-- 3C. Context View: LOADED_RETURN (Locked-in Booked Load Card) -->
+    <div id="view-loaded-return" class="hidden space-y-3"></div>
+
+  </main>
+  </div>
+
+  <!-- Add Truck Modal (Logged-In Dashboard) -->
+  <div id="add-truck-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden">
+      <div class="bg-[#075E54] text-white px-4 py-3.5 flex items-center justify-between">
+        <div>
+          <div class="text-[11px] font-semibold text-emerald-100 uppercase tracking-wide">Expand Fleet</div>
+          <h3 class="text-base font-extrabold">+ Add Truck</h3>
+        </div>
+        <button id="close-add-truck-modal" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold text-sm">✕</button>
+      </div>
+      <form id="add-truck-form" class="p-4 space-y-3">
+        <label class="block">
+          <span class="text-xs font-bold text-slate-700">Registration Number *</span>
+          <input id="add-truck-num" type="text" required placeholder="e.g. TS 07 AB 1234" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-extrabold uppercase focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-bold text-slate-700">Truck Model Preset</span>
+          <select id="add-truck-model" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="Ashok Leyland AVTR 2820">Ashok Leyland AVTR 2820</option>
+            <option value="Ashok Leyland Ecomet 1615 HE">Ashok Leyland Ecomet 1615 HE</option>
+            <option value="Tata Ultra 1918.T">Tata Ultra 1918.T</option>
+            <option value="Ashok Leyland Partner 6 Tyre">Ashok Leyland Partner 6 Tyre</option>
+          </select>
+        </label>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="block">
+            <span class="text-[11px] font-semibold text-slate-600">Body Type</span>
+            <input id="add-truck-type" type="text" value="10-Tyre Open" readonly class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-100 px-2.5 py-2 text-xs font-bold text-slate-700" />
+          </label>
+          <label class="block">
+            <span class="text-[11px] font-semibold text-slate-600">Max Payload (T)</span>
+            <input id="add-truck-payload" type="number" step="0.1" value="17.5" readonly class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-100 px-2.5 py-2 text-xs font-bold text-slate-700" />
+          </label>
+          <label class="block">
+            <span class="text-[11px] font-semibold text-slate-600">Mileage (km/L)</span>
+            <input id="add-truck-mileage" type="number" step="0.1" min="1" value="4.0" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-900" />
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block">
+            <span class="text-[11px] font-semibold text-slate-600">Assigned Base City</span>
+            <input id="add-truck-base-display" type="text" readonly value="Hyderabad" class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-xs font-bold text-emerald-800" />
+          </label>
+          <label class="block">
+            <span class="text-[11px] font-semibold text-slate-600">Min Floor (₹/km)</span>
+            <input id="add-truck-floor" type="number" step="1" min="1" value="18" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900" />
+          </label>
+        </div>
+        <button type="submit" class="w-full min-h-[46px] rounded-xl bg-[#075E54] hover:bg-emerald-800 text-white text-sm font-extrabold shadow-sm transition">
+          Add Truck at Base ✓
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile / Fleet Modal -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[88vh] overflow-y-auto">
+      <div class="sticky top-0 bg-[#075E54] text-white px-4 py-3.5 flex items-center justify-between rounded-t-3xl sm:rounded-t-2xl">
+        <div>
+          <div class="text-[11px] font-semibold text-emerald-100 uppercase tracking-wide">Fleet Profile</div>
+          <h3 id="profile-modal-title" class="text-base font-extrabold">Transport Details</h3>
+        </div>
+        <button id="close-profile-modal" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold text-sm">
+          ✕
+        </button>
+      </div>
+      <div id="profile-modal-body" class="p-4 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Negotiation Bottom Sheet / Modal -->
+  <div id="negotiate-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="sticky top-0 bg-[#075E54] text-white px-4 py-3.5 flex items-center justify-between rounded-t-3xl sm:rounded-t-2xl">
+        <div>
+          <div class="text-[11px] font-semibold text-emerald-100 uppercase tracking-wide">WhatsApp Counter-Offer</div>
+          <h3 id="neg-broker-title" class="text-base font-extrabold">Broker Negotiation</h3>
+        </div>
+        <button id="close-neg-modal" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold text-sm">
+          ✕
+        </button>
+      </div>
+
+      <div id="neg-body" class="p-4 space-y-4">
+        <div class="text-center py-6 text-sm font-semibold text-slate-500">
+          AI counter-offer taiyaar ho raha hai...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm font-bold px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    const STORAGE_KEY = "freightway_fleet_profile";
+
+    const state = {
+      xray: false,
+      loads: [],
+      fetchSeq: 0,
+      telemetry: null,
+      profile: null,
+      activeTruckId: null,
+      todaysBachat: 0,
+      bookedRoiLog: [],
+      dispatchCityByTruck: {},
+      broadcastByTruck: {},
+      draftTrucks: [],
+      lastParsedLoadId: null,
+      hisabRouteKey: null,
+      hisabOverrides: { diesel: false, toll: false, bhatta: false },
+      hisabEditedPending: { diesel: false, toll: false, bhatta: false },
+      hisabAutoValues: { diesel: 98.55, toll: 2285, bhatta: 1500 },
+      hisabMeta: { origin: "Pune", destination: "Hyderabad", distanceKm: 560, axleClass: "3-Axle", tripDays: 2, dieselSource: "verified" },
+      settings: {
+        mileage: 4.0,
+        diesel_rate: 98.55,
+        toll_inr: 2285,
+        bhatta_inr: 1500,
+        min_margin_km: 18,
+        truck_type: "10-Tyre Open",
+        max_payload_tons: 17.5,
+        origin: "Pune",
+        destination: "Hyderabad",
+      },
+    };
+
+    const DIESEL_CACHE_KEY = "freightway_diesel_cache_v1";
+    const VERIFIED_DIESEL_RATES = {
+      vijayawada: 104.96,
+      hyderabad: 104.23,
+      zaheerabad: 104.23,
+      wadi: 99.36,
+      bengaluru: 99.36,
+      bangalore: 99.36,
+      hubballi: 99.36,
+      belagavi: 99.36,
+      bidar: 99.36,
+      humnabad: 99.36,
+      pune: 98.55,
+      solapur: 98.55,
+      kolhapur: 98.55,
+      nashik: 98.55,
+      aurangabad: 98.55,
+      nagpur: 98.55,
+      omerga: 98.55,
+      indapur: 98.55,
+      mumbai: 97.83,
+      chennai: 100.75,
+      delhi: 87.62,
+      ahmedabad: 92.17,
+      surat: 92.11,
+      kolkata: 91.76,
+    };
+
+    const VERIFIED_2AXLE_TOLLS = {
+      "hyderabad|mumbai": 2400,
+      "mumbai|hyderabad": 2400,
+      "hyderabad|pune": 1850,
+      "pune|hyderabad": 1850,
+      "hyderabad|vijayawada": 950,
+      "vijayawada|hyderabad": 950,
+      "wadi|hyderabad": 450,
+      "hyderabad|wadi": 450,
+      "mumbai|wadi": 1950,
+      "wadi|mumbai": 1950,
+    };
+
+    const CLIENT_ROUTE_DISTANCES = {
+      "pune|hyderabad": 560,
+      "hyderabad|pune": 560,
+      "mumbai|hyderabad": 710,
+      "hyderabad|mumbai": 710,
+      "vijayawada|hyderabad": 275,
+      "hyderabad|vijayawada": 275,
+      "wadi|hyderabad": 190,
+      "hyderabad|wadi": 190,
+      "mumbai|wadi": 540,
+      "wadi|mumbai": 540,
+      "pune|mumbai": 150,
+      "mumbai|pune": 150,
+      "pune|solapur": 250,
+      "solapur|pune": 250,
+      "solapur|hyderabad": 310,
+      "hyderabad|solapur": 310,
+      "bengaluru|hyderabad": 570,
+      "hyderabad|bengaluru": 570,
+      "bangalore|hyderabad": 570,
+      "hyderabad|bangalore": 570,
+      "chennai|hyderabad": 630,
+      "hyderabad|chennai": 630,
+      "bengaluru|pune": 840,
+      "pune|bengaluru": 840,
+      "pune|wadi": 390,
+      "wadi|pune": 390,
+      "solapur|wadi": 150,
+      "wadi|solapur": 150,
+      "zaheerabad|hyderabad": 115,
+      "hyderabad|zaheerabad": 115,
+      "humnabad|hyderabad": 175,
+      "hyderabad|humnabad": 175,
+      "bidar|hyderabad": 145,
+      "hyderabad|bidar": 145,
+      "omerga|hyderabad": 225,
+      "hyderabad|omerga": 225,
+    };
+
+    const AXLE_TOLL_RATES_PER_KM = {
+      LCV: 1.8,
+      "2-Axle": 3.4,
+      "3-Axle": 4.2,
+    };
+
+    function canonicalCityKey(cityName) {
+      const raw = String(cityName || "").replace(/\(.*?\)/g, "").trim().toLowerCase();
+      if (!raw) return "";
+      const aliases = {
+        hyd: "hyderabad",
+        bangalore: "bengaluru",
+        blr: "bengaluru",
+        bom: "mumbai",
+        bombay: "mumbai",
+        poona: "pune",
+        vja: "vijayawada",
+        bezawada: "vijayawada",
+        kalaburagi: "wadi",
+        gulbarga: "wadi",
+      };
+      for (const [alias, canon] of Object.entries(aliases)) {
+        if (raw === alias || raw.includes(alias)) return canon;
+      }
+      for (const known of Object.keys(VERIFIED_DIESEL_RATES)) {
+        if (raw === known || raw.includes(known)) return known;
+      }
+      return raw;
+    }
+
+    function getLatest6AmIstTimestamp(nowMs = Date.now()) {
+      const istOffsetMs = 5.5 * 60 * 60 * 1000;
+      const istNow = new Date(nowMs + istOffsetMs);
+      let targetUtcMs = Date.UTC(
+        istNow.getUTCFullYear(),
+        istNow.getUTCMonth(),
+        istNow.getUTCDate(),
+        6,
+        0,
+        0,
+        0
+      ) - istOffsetMs;
+      if (nowMs < targetUtcMs) {
+        targetUtcMs -= 24 * 60 * 60 * 1000;
+      }
+      return targetUtcMs;
+    }
+
+    function readDieselCache(cityKey) {
+      try {
+        const raw = localStorage.getItem(DIESEL_CACHE_KEY);
+        if (!raw) return null;
+        const all = JSON.parse(raw);
+        const entry = all?.[cityKey];
+        if (!entry || typeof entry.rate !== "number") return null;
+        const nowMs = Date.now();
+        if (entry.fetchedAt >= getLatest6AmIstTimestamp(nowMs) && (nowMs - entry.fetchedAt) < 86400000) {
+          return entry;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function writeDieselCache(cityKey, rate, source = "verified_state_rate") {
+      try {
+        const raw = localStorage.getItem(DIESEL_CACHE_KEY);
+        const all = raw ? JSON.parse(raw) : {};
+        all[cityKey] = { rate: Number(rate), source, fetchedAt: Date.now() };
+        localStorage.setItem(DIESEL_CACHE_KEY, JSON.stringify(all));
+      } catch (_) {}
+    }
+
+    function getOriginDieselRateSync(originCity) {
+      const key = canonicalCityKey(originCity) || "pune";
+      const cached = readDieselCache(key);
+      if (cached) {
+        return { rate: Number(cached.rate), source: cached.source || "cache", cityKey: key };
+      }
+      const fallbackRate = VERIFIED_DIESEL_RATES[key] ?? 98.55;
+      writeDieselCache(key, fallbackRate, "verified_state_rate");
+      return { rate: fallbackRate, source: "verified_state_rate", cityKey: key };
+    }
+
+    async function refreshOriginDieselAsync(originCity, expectedRouteKey) {
+      const key = canonicalCityKey(originCity) || "pune";
+      const cached = readDieselCache(key);
+      if (cached && cached.source === "live_api") return;
+      try {
+        const res = await fetch(`/api/diesel-price?city=${encodeURIComponent(originCity || "Pune")}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const liveRate = Number(data?.diesel_rate);
+        if (!Number.isFinite(liveRate) || liveRate < 50) return;
+        writeDieselCache(key, liveRate, data.source || "verified_state_rate");
+        if (state.hisabRouteKey === expectedRouteKey && !state.hisabOverrides.diesel) {
+          state.hisabAutoValues.diesel = liveRate;
+          if (Math.abs(parseFloat($("inp-diesel").value) - liveRate) > 0.01) {
+            $("inp-diesel").value = liveRate;
+            readSettingsFromInputs();
+            fetchLoads();
+          }
+        }
+      } catch (_) {}
+    }
+
+    function getTruckAxleClass(truck) {
+      const combo = `${truck?.model_name || ""} ${truck?.truck_type || ""}`.toLowerCase();
+      if (combo.includes("partner") || combo.includes("lcv") || combo.includes("4.8")) {
+        return { label: "LCV", ratePerKm: AXLE_TOLL_RATES_PER_KM.LCV };
+      }
+      if (combo.includes("avtr") || combo.includes("2820") || combo.includes("10-tyre") || combo.includes("10 tyre") || combo.includes("10-wheeler")) {
+        return { label: "3-Axle", ratePerKm: AXLE_TOLL_RATES_PER_KM["3-Axle"] };
+      }
+      return { label: "2-Axle", ratePerKm: AXLE_TOLL_RATES_PER_KM["2-Axle"] };
+    }
+
+    function estimateRouteDistanceClient(origin, destination) {
+      const o = canonicalCityKey(origin);
+      const d = canonicalCityKey(destination);
+      if (!o || !d || o === d) return 250;
+      return CLIENT_ROUTE_DISTANCES[`${o}|${d}`] || 400;
+    }
+
+    function computeRouteTollClient(origin, destination, distanceKm, truck) {
+      const axleInfo = getTruckAxleClass(truck);
+      const o = canonicalCityKey(origin);
+      const d = canonicalCityKey(destination);
+      const base2Axle = VERIFIED_2AXLE_TOLLS[`${o}|${d}`];
+      if (base2Axle != null) {
+        const tollInr = axleInfo.label === "2-Axle"
+          ? base2Axle
+          : Math.round(base2Axle * (axleInfo.ratePerKm / AXLE_TOLL_RATES_PER_KM["2-Axle"]));
+        return { tollInr, axleClass: axleInfo.label, verified: true };
+      }
+      const dist = Math.max(1, Number(distanceKm) || estimateRouteDistanceClient(origin, destination));
+      return { tollInr: Math.round(dist * axleInfo.ratePerKm), axleClass: axleInfo.label, verified: false };
+    }
+
+    function computeRouteBhattaClient(distanceKm) {
+      const dist = Math.max(1, Number(distanceKm) || 250);
+      const tripDays = Math.max(1, Math.ceil(dist / 400));
+      return { bhattaInr: tripDays * 750, tripDays };
+    }
+
+    function updateHisabBadges() {
+      const applyBadge = (elId, isCustom, autoLabel) => {
+        const el = $(elId);
+        if (!el) return;
+        if (isCustom) {
+          el.textContent = "Custom";
+          el.className = "px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300";
+        } else {
+          el.textContent = autoLabel;
+          el.className = "px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200";
+        }
+      };
+      applyBadge("badge-diesel", state.hisabOverrides.diesel, "Auto / Live");
+      applyBadge("badge-toll", state.hisabOverrides.toll, "Auto / Live");
+      applyBadge("badge-bhatta", state.hisabOverrides.bhatta, "Auto");
+      if ($("hisab-axle-label")) {
+        $("hisab-axle-label").textContent = state.hisabMeta?.axleClass ? `(${state.hisabMeta.axleClass})` : "";
+      }
+      if ($("hisab-bhatta-days-label")) {
+        $("hisab-bhatta-days-label").textContent = state.hisabMeta?.tripDays ? `(${state.hisabMeta.tripDays}d)` : "";
+      }
+    }
+
+    function showBhattaAutoAlert(origin, destination, bhattaInr, tripDays) {
+      const box = $("bhatta-auto-alert");
+      const txt = $("bhatta-auto-alert-text");
+      if (!box || !txt) return;
+      const oLabel = String(origin || "").replace(/\(.*?\)/g, "").trim() || "Origin";
+      const dLabel = String(destination || "").replace(/\(.*?\)/g, "").trim() || "Destination";
+      txt.textContent = `Bhatta auto-set to ${formatINR(bhattaInr)} (${tripDays}-day trip) for ${oLabel} → ${dLabel}`;
+      box.classList.remove("hidden");
+    }
+
+    function updateHisabFromRouteAndTruck({ origin, destination, distanceKm, truck, isNewRoute = false, showBhattaAlert = false }) {
+      const orig = origin || state.settings.origin || "Pune";
+      const dest = destination || state.settings.destination || "Hyderabad";
+      const dist = Number(distanceKm) > 0 ? Number(distanceKm) : estimateRouteDistanceClient(orig, dest);
+      const routeKey = `${canonicalCityKey(orig)}->${canonicalCityKey(dest)}@${Math.round(dist)}`;
+
+      if (isNewRoute || (state.hisabRouteKey && state.hisabRouteKey !== routeKey)) {
+        state.hisabOverrides = { diesel: false, toll: false, bhatta: false };
+        state.hisabEditedPending = { diesel: false, toll: false, bhatta: false };
+      }
+      state.hisabRouteKey = routeKey;
+
+      const dieselRes = getOriginDieselRateSync(orig);
+      const tollRes = computeRouteTollClient(orig, dest, dist, truck);
+      const bhattaRes = computeRouteBhattaClient(dist);
+
+      const prevAutoBhatta = state.hisabAutoValues.bhatta;
+      state.hisabAutoValues = {
+        diesel: dieselRes.rate,
+        toll: tollRes.tollInr,
+        bhatta: bhattaRes.bhattaInr,
+      };
+      state.hisabMeta = {
+        origin: orig,
+        destination: dest,
+        distanceKm: dist,
+        axleClass: tollRes.axleClass,
+        tripDays: bhattaRes.tripDays,
+        dieselSource: dieselRes.source,
+      };
+
+      if (!state.hisabOverrides.diesel && $("inp-diesel")) $("inp-diesel").value = dieselRes.rate;
+      if (!state.hisabOverrides.toll && $("inp-toll")) $("inp-toll").value = tollRes.tollInr;
+      if (!state.hisabOverrides.bhatta && $("inp-bhatta")) $("inp-bhatta").value = bhattaRes.bhattaInr;
+
+      readSettingsFromInputs();
+      updateHisabBadges();
+
+      if (showBhattaAlert && !state.hisabOverrides.bhatta && (isNewRoute || prevAutoBhatta !== bhattaRes.bhattaInr)) {
+        showBhattaAutoAlert(orig, dest, bhattaRes.bhattaInr, bhattaRes.tripDays);
+      } else if (!showBhattaAlert && $("bhatta-auto-alert") && isNewRoute) {
+        $("bhatta-auto-alert").classList.add("hidden");
+      }
+
+      refreshOriginDieselAsync(orig, routeKey);
+    }
+
+    const TRUCK_MODEL_PRESETS = {
+      "Ashok Leyland AVTR 2820": { truck_type: "10-Tyre Open", max_payload_tons: 17.5, mileage: 4.0 },
+      "Ashok Leyland Ecomet 1615 HE": { truck_type: "20ft Container", max_payload_tons: 10.8, mileage: 6.5 },
+      "Tata Ultra 1918.T": { truck_type: "6-Tyre Open", max_payload_tons: 12.5, mileage: 5.5 },
+      "Ashok Leyland Partner 6 Tyre": { truck_type: "6-Tyre Open", max_payload_tons: 4.8, mileage: 8.5 },
+    };
+
+    function applyTruckPresetToInputs(modelName, typeId, payloadId, mileageId) {
+      const preset = TRUCK_MODEL_PRESETS[modelName];
+      if (!preset) return;
+      if ($(typeId)) $(typeId).value = preset.truck_type;
+      if ($(payloadId)) $(payloadId).value = preset.max_payload_tons;
+      if ($(mileageId)) $(mileageId).value = preset.mileage;
+    }
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(value) {
+      const div = document.createElement("div");
+      div.textContent = value == null ? "" : String(value);
+      return div.innerHTML;
+    }
+
+    function formatINR(num) {
+      const n = Math.round(Number(num) || 0);
+      const sign = n < 0 ? "-" : "";
+      return sign + "₹" + Math.abs(n).toLocaleString("en-IN");
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function readSettingsFromInputs() {
+      const mVal = parseFloat($("inp-mileage").value);
+      const dVal = parseFloat($("inp-diesel").value);
+      const tVal = parseFloat($("inp-toll").value);
+      const bVal = parseFloat($("inp-bhatta").value);
+      const fVal = parseFloat($("inp-floor").value);
+
+      state.settings.mileage = Number.isFinite(mVal) && mVal > 0 ? mVal : 4.0;
+      state.settings.diesel_rate = Number.isFinite(dVal) && dVal > 0 ? Number(dVal.toFixed(2)) : 98.55;
+      state.settings.toll_inr = Number.isFinite(tVal) && tVal >= 0 ? Math.round(tVal) : 2285;
+      state.settings.bhatta_inr = Number.isFinite(bVal) && bVal >= 0 ? Math.round(bVal) : 1500;
+      state.settings.min_margin_km = Number.isFinite(fVal) && fVal >= 0 ? fVal : 18;
+
+      const dLabel = state.hisabOverrides.diesel ? " (Custom)" : "";
+      const tLabel = state.hisabOverrides.toll ? " (Custom)" : "";
+      const bLabel = state.hisabOverrides.bhatta ? " (Custom)" : "";
+      $("settings-summary").textContent =
+        `${state.settings.mileage} km/L • Diesel ₹${state.settings.diesel_rate}${dLabel} • ` +
+        `Toll ${formatINR(state.settings.toll_inr)}${tLabel} • Bhatta ${formatINR(state.settings.bhatta_inr)}${bLabel} • ` +
+        `Floor ₹${state.settings.min_margin_km}/km`;
+    }
+
+    function renderTelemetry() {
+      const bar = $("xray-bar");
+      if (!state.xray) {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+      const t = state.telemetry || {};
+      $("xray-calls").textContent = String(t.total_sie_calls ?? 0);
+      $("xray-cost").textContent = "$" + Number(t.est_usd_cost ?? 0).toFixed(4);
+      $("xray-latency").textContent = `${Math.round(Number(t.last_latency_ms ?? 0))} ms`;
+      const modeBadge = $("xray-mode-badge");
+      if (t.rerank_mode === "sie_live") {
+        modeBadge.textContent = "SIE LIVE";
+        modeBadge.className = "px-2 py-0.5 rounded bg-emerald-900 text-emerald-300 font-mono text-[10px] font-bold";
+      } else {
+        modeBadge.textContent = t.sie_configured ? "SIE FALLBACK" : "OFFLINE FALLBACK";
+        modeBadge.className = "px-2 py-0.5 rounded bg-amber-900/80 text-amber-300 font-mono text-[10px] font-bold";
+      }
+    }
+
+    function getBannerClasses(status) {
+      if (status === "GREEN") {
+        return {
+          banner: "bg-emerald-600 text-white",
+          border: "border-emerald-200",
+          badge: "bg-emerald-800/30 text-white",
+          profitText: "text-emerald-700",
+          btn: "bg-emerald-600 hover:bg-emerald-700 text-white",
+        };
+      }
+      if (status === "YELLOW") {
+        return {
+          banner: "bg-amber-400 text-slate-950",
+          border: "border-amber-200",
+          badge: "bg-amber-950/10 text-slate-900",
+          profitText: "text-amber-700",
+          btn: "bg-amber-500 hover:bg-amber-600 text-slate-950",
+        };
+      }
+      return {
+        banner: "bg-rose-600 text-white",
+        border: "border-rose-200",
+        badge: "bg-rose-900/30 text-white",
+        profitText: "text-rose-700",
+        btn: "bg-slate-200 text-slate-600 cursor-not-allowed",
+      };
+    }
+
+    function getBrokerBadgeSpec(brokerMemory) {
+      const tag = brokerMemory?.tag;
+      const trust = brokerMemory?.trust_status;
+      if (tag === "Fast Pay" || (!tag && trust === "trusted")) {
+        return {
+          tag: "Fast Pay",
+          label: "✓ Fast Pay",
+          cls: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        };
+      }
+      if (tag === "Avoid" || (!tag && trust === "risky")) {
+        return {
+          tag: "Avoid",
+          label: "🚫 Avoid",
+          cls: "bg-rose-50 text-rose-700 border-rose-200",
+        };
+      }
+      return {
+        tag: "Delayed",
+        label: "⚠️ Usually Delays POD",
+        cls: "bg-amber-50 text-amber-800 border-amber-200",
+      };
+    }
+
+    function buildCounterOfferWaHref(load, counterBhaada) {
+      const msg = `Namaste ${load.broker_name}, ${load.origin} se ${load.destination} ke liye gaadi ready hai. Diesel aur toll ke hisaab se ${formatINR(counterBhaada)} mein final karte hain?`;
+      return `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    function computePendingPodBalance(grossRate, paymentTerms, paymentDays) {
+      const rate = Number(grossRate) || 0;
+      if (rate <= 0) return 0;
+      const terms = String(paymentTerms || "");
+      const advMatch = terms.match(/(\d{1,2})\s*%\s*adv/i);
+      if (advMatch) {
+        const advPct = Math.max(0, Math.min(100, Number(advMatch[1])));
+        return Math.round(rate * ((100 - advPct) / 100));
+      }
+      const days = Number(paymentDays || 0);
+      if (days <= 2 && /(cash|upi|spot)/i.test(terms)) {
+        return 0;
+      }
+      return Math.round(rate * 0.2);
+    }
+
+    function renderRoiKpiStrip() {
+      const trips = Array.isArray(state.bookedRoiLog) ? state.bookedRoiLog : [];
+      const emptyKm = trips
+        .filter((item) => (item.trip_type || item.tripType) === "return")
+        .reduce((sum, item) => sum + (Number(item.distance_km ?? item.distanceKm) || 0), 0);
+      const loggedBachat = trips.reduce(
+        (sum, item) => sum + (Number(item.asli_bachat ?? item.bachat) || 0),
+        0
+      );
+      const totalBachat = trips.length ? loggedBachat : (Number(state.todaysBachat) || 0);
+
+      state.todaysBachat = totalBachat;
+      if ($("kpi-empty-km")) $("kpi-empty-km").textContent = `${Math.round(emptyKm).toLocaleString("en-IN")} km`;
+      if ($("kpi-total-bachat")) $("kpi-total-bachat").textContent = formatINR(totalBachat);
+      if ($("todays-bachat-badge")) $("todays-bachat-badge").textContent = `Today's Fleet Bachat: ${formatINR(totalBachat)}`;
+
+      const fleetTrucks = state.profile?.trucks || [];
+      const totalTrucks = fleetTrucks.length;
+      const khaliCount = fleetTrucks.filter((t) => {
+        const st = String(t.status || "EMPTY").toUpperCase().replace(/\s+/g, "_");
+        return st === "AT_BASE" || st === "EMPTY" || st === "WAITING_FOR_WAPSI";
+      }).length;
+
+      const khaliCard = $("kpi-khali-card");
+      const khaliLabel = $("kpi-khali-label");
+      const khaliVal = $("kpi-khali-gaadi");
+      const khaliSub = $("kpi-khali-sub");
+      if (khaliVal) {
+        khaliVal.textContent = khaliCount === 0
+          ? "0 Khali"
+          : `${khaliCount} / ${totalTrucks} Khali`;
+      }
+      if (khaliCount === 0) {
+        if (khaliCard) khaliCard.className = "bg-emerald-50/70 rounded-2xl shadow-sm border border-emerald-200 px-3 py-2.5";
+        if (khaliLabel) khaliLabel.className = "text-[10px] font-extrabold uppercase tracking-wide text-emerald-700";
+        if (khaliVal) khaliVal.className = "text-sm sm:text-base font-black text-emerald-700 tabular-nums mt-0.5";
+        if (khaliSub) {
+          khaliSub.textContent = "Poora fleet chalu!";
+          khaliSub.className = "text-[10px] font-bold text-emerald-700 mt-0.5";
+        }
+      } else {
+        if (khaliCard) khaliCard.className = "bg-white rounded-2xl shadow-sm border border-amber-200 px-3 py-2.5";
+        if (khaliLabel) khaliLabel.className = "text-[10px] font-extrabold uppercase tracking-wide text-amber-800";
+        if (khaliVal) khaliVal.className = "text-sm sm:text-base font-black text-amber-800 tabular-nums mt-0.5";
+        if (khaliSub) {
+          khaliSub.textContent = "Load dhundho";
+          khaliSub.className = "text-[10px] font-bold text-amber-700/80 mt-0.5";
+        }
+      }
+    }
+
+    function buildLoadCardHtml(load, idx = 0) {
+      const m = load.margin;
+      const v = load.verdict;
+      const cls = getBannerClasses(v.status);
+      const isBooked = Boolean(load.booked);
+
+      const reasonsHtml = (v.reasons || [])
+        .map((r) => `<li class="flex items-start gap-1.5 text-xs text-slate-700"><span class="mt-0.5 font-bold">•</span><span>${escapeHtml(r)}</span></li>`)
+        .join("");
+
+      let actionHtml = "";
+      const counterBhaada = Number(load.counter_offer_bhaada ?? m.counter_offer_bhaada ?? 0);
+      if (isBooked) {
+        const bm = load.broker_memory || {};
+        const fb = load.payment_feedback;
+        const memLabel = bm.trust_status === "risky"
+          ? `Flagged Risk • Avg Pay ${bm.avg_pay_days}d`
+          : (bm.trust_status === "trusted" ? `Trusted • Avg Pay ${bm.avg_pay_days}d` : `Avg Pay ${bm.avg_pay_days ?? load.payment_days}d`);
+        actionHtml = `
+          <div class="rounded-xl bg-emerald-50 border border-emerald-300 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-emerald-900 font-extrabold text-sm">✓ Load Booked (${formatINR(load.gross_rate_inr)})</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${bm.trust_status === 'risky' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">
+                ${escapeHtml(memLabel)}
+              </span>
+            </div>
+            <div class="text-[11px] font-semibold text-slate-600">
+              Broker Payment Memory (Post-Trip Demo):
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="recordPaymentFeedback('${escapeHtml(load.id)}', 'on_time')" class="min-h-[42px] px-2.5 py-2 rounded-xl text-xs font-extrabold border transition ${fb === 'on_time' ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm' : 'bg-white hover:bg-emerald-100 text-emerald-800 border-emerald-300'}">
+                Paid on Time (Boost Trust)
+              </button>
+              <button type="button" onclick="recordPaymentFeedback('${escapeHtml(load.id)}', 'delayed_30_plus')" class="min-h-[42px] px-2.5 py-2 rounded-xl text-xs font-extrabold border transition ${fb === 'delayed_30_plus' ? 'bg-rose-600 text-white border-rose-700 shadow-sm' : 'bg-white hover:bg-rose-100 text-rose-800 border-rose-300'}">
+                Delayed 30+ Days (Flag Risk)
+              </button>
+            </div>
+          </div>`;
+      } else if (v.status === "GREEN") {
+        actionHtml = `
+          <button type="button" onclick="bookLoad('${escapeHtml(load.id)}')" class="w-full min-h-[48px] rounded-xl ${cls.btn} font-extrabold text-base shadow-sm transition">
+            ${escapeHtml(v.action_label)} — ${formatINR(load.gross_rate_inr)}
+          </button>`;
+      } else if (v.status === "YELLOW") {
+        if (counterBhaada > 0) {
+          actionHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a href="${buildCounterOfferWaHref(load, counterBhaada)}" target="_blank" rel="noopener" class="min-h-[48px] px-3 py-2 rounded-xl bg-[#25D366] hover:bg-emerald-500 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center text-center shadow-sm transition">
+                Counter-Offer ${formatINR(counterBhaada)} on WhatsApp
+              </a>
+              <button type="button" onclick="bookLoad('${escapeHtml(load.id)}')" class="min-h-[48px] px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                Book Now — ${formatINR(load.gross_rate_inr)}
+              </button>
+            </div>`;
+        } else {
+          actionHtml = `
+            <button type="button" onclick="openNegotiate('${escapeHtml(load.id)}')" class="w-full min-h-[48px] rounded-xl ${cls.btn} font-extrabold text-base shadow-sm transition">
+              ${escapeHtml(v.action_label)} (Target ${formatINR(m.target_rate)})
+            </button>`;
+        }
+      } else {
+        if (!v.truck_mismatch && counterBhaada > 0) {
+          actionHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a href="${buildCounterOfferWaHref(load, counterBhaada)}" target="_blank" rel="noopener" class="min-h-[48px] px-3 py-2 rounded-xl bg-[#25D366] hover:bg-emerald-500 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center text-center shadow-sm transition">
+                Counter-Offer ${formatINR(counterBhaada)} on WhatsApp
+              </a>
+              <button type="button" disabled class="min-h-[48px] px-3 py-2 rounded-xl ${cls.btn} font-extrabold text-xs sm:text-sm">
+                ${escapeHtml(v.action_label)}
+              </button>
+            </div>`;
+        } else {
+          actionHtml = `
+            <button type="button" disabled class="w-full min-h-[48px] rounded-xl ${cls.btn} font-extrabold text-sm">
+              ${escapeHtml(v.action_label)}
+            </button>`;
+        }
+      }
+
+      const entitiesHtml = (load.entities && load.entities.length)
+        ? `<div class="mt-2 pt-2 border-t border-slate-800 flex flex-wrap gap-1.5">
+            ${load.entities.map((e) => `<span class="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 text-[10px] font-mono">${escapeHtml(e.label)}: ${escapeHtml(e.text)} (${Number(e.score).toFixed(2)})</span>`).join("")}
+          </div>`
+        : "";
+
+      const xrayCardPanel = state.xray ? `
+        <div class="bg-slate-900 text-slate-100 px-4 py-3 border-t border-slate-800 space-y-1.5 text-xs font-mono">
+          <div class="flex items-center justify-between text-cyan-300 font-bold">
+            <span>BGE-Reranker Score: ${load.sie_score !== null ? Number(load.sie_score).toFixed(4) : "N/A"}</span>
+            <span>Rank #${load.rank ?? (idx + 1)}</span>
+          </div>
+          <div class="text-slate-300 text-[11px] grid grid-cols-2 gap-1">
+            <span>Run: ${m.distance_km} + ${m.deadhead_km} dh = ${m.total_run_km} km</span>
+            <span>Diesel: ${m.diesel_liters}L (${formatINR(m.diesel_cost)})</span>
+            <span>Deadhead Burn: ${formatINR(m.deadhead_diesel_cost)}</span>
+            <span>Toll+Bhatta: ${formatINR(m.toll_inr + m.bhatta_inr)}</span>
+          </div>
+          <div class="text-[10px] text-slate-400 italic break-words pt-1">
+            Raw (${escapeHtml(load.detected_language || "Hinglish")}): "${escapeHtml(load.raw_whatsapp || load.raw_text)}"
+          </div>
+          ${load.normalized_text ? `
+            <div class="text-[10px] text-emerald-300 break-words bg-slate-800/80 rounded px-2 py-1 border border-slate-700">
+              Normalized (EN): "${escapeHtml(load.normalized_text)}"
+            </div>` : ""}
+          ${entitiesHtml}
+        </div>` : "";
+
+      const brokerBadge = getBrokerBadgeSpec(load.broker_memory);
+      const etaHours = load.eta_hours != null ? load.eta_hours : Number((Number(m.distance_km || 250) / 45).toFixed(1));
+      const noEntryBadge = load.no_entry_warning
+        ? `<span title="${escapeHtml(load.no_entry_warning)}" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 font-bold">⚠️ No-Entry Risk</span>`
+        : "";
+      const ratingTags = ["Fast Pay", "Delayed", "Avoid"];
+
+      return `
+        <article class="bg-white rounded-2xl shadow-sm border ${cls.border} overflow-hidden">
+          <!-- Traffic-Light Banner -->
+          <div class="${cls.banner} px-4 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs font-black tracking-wide uppercase">${escapeHtml(v.banner)}</span>
+              ${v.truck_mismatch ? `<span class="px-2 py-0.5 rounded bg-black/25 text-white text-[10px] font-black uppercase">⚠ MISMATCH</span>` : ""}
+              ${v.truck_overload ? `<span class="px-2 py-0.5 rounded bg-black/25 text-white text-[10px] font-black uppercase">⚠ OVERLOAD</span>` : ""}
+            </div>
+            <span class="px-2 py-0.5 rounded-full ${cls.badge} text-[11px] font-bold shrink-0">
+              ${escapeHtml(load.truck_type)}
+            </span>
+          </div>
+
+          <!-- Main Fleet-Owner Card Body -->
+          <div class="p-4 space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="text-base font-extrabold text-slate-900 truncate">${escapeHtml(load.broker_name)}</h3>
+                <p class="text-xs font-semibold text-slate-600 mt-0.5">
+                  ${escapeHtml(load.origin)} → ${escapeHtml(load.destination)} (${m.distance_km} km)
+                </p>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-lg font-extrabold tabular-nums ${cls.profitText}">
+                  ₹${Number(m.bachat_per_km).toFixed(1)}/km
+                </div>
+                <div class="text-[11px] font-semibold text-slate-500">Asli Bachat Rate</div>
+              </div>
+            </div>
+
+            <!-- 3-Column Everyday Trucking Math -->
+            <div class="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-2.5 border border-slate-200/80 text-center">
+              <div>
+                <div class="text-[11px] font-semibold text-slate-500">Bhaada</div>
+                <div class="text-sm sm:text-base font-extrabold text-slate-900 tabular-nums">${formatINR(m.gross_rate_inr)}</div>
+              </div>
+              <div class="border-x border-slate-200">
+                <div class="text-[11px] font-semibold text-slate-500">Kharcha</div>
+                <div class="text-sm sm:text-base font-extrabold text-slate-700 tabular-nums">${formatINR(m.total_kharcha)}</div>
+              </div>
+              <div>
+                <div class="text-[11px] font-semibold text-slate-500">Asli Bachat</div>
+                <div class="text-sm sm:text-base font-extrabold tabular-nums ${cls.profitText}">${formatINR(m.asli_bachat)}</div>
+              </div>
+            </div>
+
+            <!-- Plain Pickup, Payment, ETA, No-Entry & Broker Memory Pills -->
+            <div class="flex flex-wrap gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+                Pickup: ${m.deadhead_km} km khali
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200">
+                ETA: ~${etaHours} hrs
+              </span>
+              ${noEntryBadge}
+              <span class="px-2.5 py-1 rounded-lg ${load.payment_days >= 30 ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-slate-100 text-slate-700'}">
+                Pay: ${escapeHtml(load.payment_terms)}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">
+                ${escapeHtml(load.detected_language || "Hinglish")}
+              </span>
+              ${load.tonnage > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">${load.tonnage}T</span>` : ""}
+              <span class="px-2.5 py-1 rounded-lg border font-bold ${brokerBadge.cls}">
+                ${escapeHtml(brokerBadge.label)}${load.broker_memory?.avg_pay_days != null ? ` (${load.broker_memory.avg_pay_days}d)` : ""}
+              </span>
+            </div>
+
+            <!-- 1-Tap Broker Memory Rating -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-100 text-[11px]">
+              <span class="font-bold text-slate-500">Rate Broker Memory:</span>
+              <div class="flex items-center gap-1">
+                ${ratingTags.map((tagOpt) => {
+                  const active = brokerBadge.tag === tagOpt && load.broker_memory?.updated_by_user;
+                  const activeCls = tagOpt === "Fast Pay"
+                    ? "bg-emerald-600 text-white border-emerald-600"
+                    : (tagOpt === "Avoid" ? "bg-rose-600 text-white border-rose-600" : "bg-amber-500 text-white border-amber-500");
+                  return `
+                    <button type="button" onclick="rateBrokerForLoad('${escapeHtml(load.id)}', '${tagOpt}')" class="px-2 py-0.5 rounded-full font-bold border transition ${active ? activeCls : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                      ${tagOpt}
+                    </button>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <ul class="space-y-1 bg-slate-50/70 rounded-xl px-3 py-2 border border-slate-100">
+              ${reasonsHtml}
+            </ul>
+
+            <!-- 1-Tap Action -->
+            <div>
+              ${actionHtml}
+            </div>
+          </div>
+
+          ${xrayCardPanel}
+        </article>`;
+    }
+
+    function normalizeCityForMatch(city) {
+      return String(city || "")
+        .replace(/\(.*?\)/g, "")
+        .trim()
+        .toLowerCase();
+    }
+
+    function getLoadsForSelectedTruck() {
+      const truck = getActiveTruck();
+      if (!truck) return state.loads;
+      const currentCity = normalizeCityForMatch(truck.current_city || truck.current_empty_city || state.settings.origin);
+      if (!currentCity) return state.loads;
+      return state.loads.filter((load) => {
+        if (state.lastParsedLoadId && load.id === state.lastParsedLoadId) return true;
+        const orig = normalizeCityForMatch(load.origin);
+        return orig === currentCity || orig.includes(currentCity) || currentCity.includes(orig);
+      });
+    }
+
+    function renderEmptyVsLoadedStrip(visibleLoads = getLoadsForSelectedTruck()) {
+      const strip = $("empty-vs-loaded-strip");
+      if (!visibleLoads.length) {
+        strip.classList.add("hidden");
+        return;
+      }
+
+      const truck = getActiveTruck();
+      const truckType = truck?.truck_type || "Selected truck";
+      const compatibleLoads = visibleLoads.filter(
+        (l) => !l.verdict?.truck_mismatch && l.verdict?.banner !== "TRUCK MISMATCH"
+      );
+
+      const refLoad = compatibleLoads[0] || visibleLoads[0];
+      const dist = refLoad.margin?.distance_km || 560;
+      const emptyDieselCost = Math.round((dist / (state.settings.mileage || 4.0)) * (state.settings.diesel_rate || 95));
+      const emptyTotalLoss = emptyDieselCost + Math.round(state.settings.toll_inr || 0) + Math.round(state.settings.bhatta_inr || 0);
+
+      if (!compatibleLoads.length) {
+        strip.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex flex-wrap items-start gap-4">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wide text-rose-700">KHALI AANE KA NUKSAN</div>
+                <div class="text-sm sm:text-base font-black text-rose-700 tabular-nums">-${formatINR(emptyTotalLoss)}</div>
+                <div class="text-[10px] font-semibold text-rose-700/80">Khali wapsi ka kharcha</div>
+              </div>
+              <span class="text-slate-400 font-bold text-xs mt-3">vs</span>
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wide text-slate-600">BEST WAPSI LOAD</div>
+                <div class="text-xs sm:text-sm font-extrabold text-amber-800 mt-0.5">No ${escapeHtml(truckType)} loads yet</div>
+                <div class="text-[10px] font-semibold text-slate-500">Mismatch loads excluded</div>
+              </div>
+            </div>
+            <div class="sm:text-right bg-white/85 rounded-xl px-3 py-2 border border-amber-200">
+              <div class="text-[10px] font-extrabold uppercase tracking-wide text-amber-800">TOTAL FAYDA</div>
+              <div class="text-sm font-black text-amber-900">${escapeHtml(truckType)} only</div>
+              <div class="text-[10px] font-semibold text-slate-500">Nuksan bacha + Kamai</div>
+            </div>
+          </div>`;
+        strip.classList.remove("hidden");
+        return;
+      }
+
+      const bestLoad =
+        compatibleLoads.find((l) => l.verdict.status === "GREEN")
+        || compatibleLoads.find((l) => l.verdict.status === "YELLOW")
+        || compatibleLoads[0];
+      const bestDist = bestLoad.margin?.distance_km || dist;
+      const bestEmptyDiesel = Math.round((bestDist / (state.settings.mileage || 4.0)) * (state.settings.diesel_rate || 95));
+      const bestEmptyLoss = bestEmptyDiesel + Math.round(state.settings.toll_inr || 0) + Math.round(state.settings.bhatta_inr || 0);
+      const bestBachat = Math.round(bestLoad.margin?.asli_bachat || 0);
+      const netSaved = bestEmptyLoss + bestBachat;
+      const bestPrefix = bestBachat >= 0 ? "+" : "";
+      const netPrefix = netSaved >= 0 ? "+" : "";
+
+      strip.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex flex-wrap items-start gap-4">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wide text-rose-700">KHALI AANE KA NUKSAN</div>
+              <div class="text-sm sm:text-base font-black text-rose-700 tabular-nums">-${formatINR(bestEmptyLoss)}</div>
+              <div class="text-[10px] font-semibold text-rose-700/80">Khali wapsi ka kharcha</div>
+            </div>
+            <span class="text-slate-400 font-bold text-xs mt-3">vs</span>
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-800">BEST WAPSI LOAD</div>
+              <div class="text-sm sm:text-base font-black ${bestBachat >= 0 ? 'text-emerald-700' : 'text-rose-700'} tabular-nums">${bestPrefix}${formatINR(bestBachat)}</div>
+              <div class="text-[10px] font-semibold text-slate-600">Asli Bachat • ${escapeHtml(bestLoad.broker_name)}</div>
+            </div>
+          </div>
+          <div class="sm:text-right bg-white/90 rounded-xl px-3.5 py-2 border border-emerald-200 shadow-xs">
+            <div class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-800">TOTAL FAYDA</div>
+            <div class="text-sm sm:text-base font-black text-emerald-700 tabular-nums">${netPrefix}${formatINR(netSaved)}</div>
+            <div class="text-[10px] font-semibold text-slate-500">Nuksan bacha + Kamai</div>
+          </div>
+        </div>`;
+      strip.classList.remove("hidden");
+    }
+
+    function renderLoads() {
+      const loadsContainer = $("loads-container");
+      loadsContainer.innerHTML = "";
+
+      const truck = getActiveTruck();
+      const boardHeading = $("load-board-heading");
+      if (boardHeading) {
+        if (truck && truck.status === "AT_BASE") {
+          const baseCity = truck.current_city || state.profile?.home_base_city || "Base";
+          boardHeading.textContent = `Outbound Loads (${baseCity})`;
+        } else {
+          boardHeading.textContent = "Return Loads";
+        }
+      }
+
+      const visibleLoads = getLoadsForSelectedTruck();
+      $("load-count-badge").textContent = String(visibleLoads.length);
+
+      if (!visibleLoads.length) {
+        const emptyCity = truck?.current_city || truck?.current_empty_city || state.settings.origin || "this city";
+        const emptyHint = truck && truck.status === "AT_BASE"
+          ? `Abhi ${escapeHtml(emptyCity)} se koi outbound load nahi hai — upar WhatsApp Message paste karo ya Screenshot upload karo.`
+          : `Koi load nahi mila (${escapeHtml(emptyCity)} se).`;
+        loadsContainer.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-500">${emptyHint}</div>`;
+        renderEmptyVsLoadedStrip(visibleLoads);
+        renderContextBelowFold();
+        return;
+      }
+
+      loadsContainer.innerHTML = visibleLoads.map((load, idx) => buildLoadCardHtml(load, idx)).join("");
+      renderEmptyVsLoadedStrip(visibleLoads);
+      renderContextBelowFold();
+    }
+
+    async function fetchLoads() {
+      readSettingsFromInputs();
+      const truck = getActiveTruck();
+      if (truck) {
+        state.settings.origin = truck.current_city || truck.current_empty_city || state.settings.origin;
+      }
+      const seq = ++state.fetchSeq;
+      try {
+        const res = await fetch("/api/loads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...state.settings,
+            pinned_load_id: state.lastParsedLoadId,
+          }),
+        });
+        if (!res.ok) throw new Error("Failed to load deals");
+        const data = await res.json();
+        if (seq !== state.fetchSeq) return;
+        state.loads = data.loads || [];
+        state.telemetry = data.telemetry || null;
+        renderTelemetry();
+        renderLoads();
+        return true;
+      } catch (err) {
+        if (seq !== state.fetchSeq) return false;
+        console.error(err);
+        showToast("Server se connect nahi ho paya");
+        return false;
+      }
+    }
+
+    async function bookLoad(loadId, acceptedRate = null) {
+      try {
+        const preLoad = state.loads.find((l) => l.id === loadId);
+        const body = {
+          truck_id: state.activeTruckId,
+          mileage: state.settings.mileage,
+          diesel_rate: state.settings.diesel_rate,
+          toll_inr: state.settings.toll_inr,
+          bhatta_inr: state.settings.bhatta_inr,
+          min_margin_km: state.settings.min_margin_km,
+        };
+        if (acceptedRate) body.accepted_rate_inr = acceptedRate;
+
+        const res = await fetch(`/api/loads/${encodeURIComponent(loadId)}/book`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) throw new Error("Booking failed");
+        const data = await res.json();
+        $("negotiate-modal").classList.add("hidden");
+
+        // Sync booked_trips from backend session (fallback local log if offline/mocked)
+        if (!Array.isArray(data.session?.booked_trips)) {
+          const bookedLoadObj = data.load || preLoad;
+          const activeTId = state.activeTruckId;
+          const tripKey = `${activeTId}:${loadId}`;
+          if (bookedLoadObj && !state.bookedRoiLog.some((r) => (r.trip_id || `${r.truck_id}:${r.loadId}`) === tripKey)) {
+            const distKm = Number(bookedLoadObj.distance_km || preLoad?.margin?.distance_km || 0);
+            const rateUsed = Number(acceptedRate || bookedLoadObj.gross_rate_inr || preLoad?.gross_rate_inr || 0);
+            const truckMatched = (data.session?.profile?.trucks || []).find((t) => t.id === activeTId);
+            const baseBachat = truckMatched?.booked_bachat ?? preLoad?.margin?.asli_bachat ?? 0;
+            const bachatDelta = acceptedRate && preLoad ? acceptedRate - Number(preLoad.gross_rate_inr || 0) : 0;
+            const finalBachat = Math.round(Number(baseBachat) + bachatDelta);
+            const podBal = computePendingPodBalance(rateUsed, bookedLoadObj.payment_terms, bookedLoadObj.payment_days);
+            const tripType = truckMatched?.status === "LOADED_RETURN" ? "return" : "outbound";
+            state.bookedRoiLog.push({
+              trip_id: tripKey,
+              truck_id: activeTId,
+              load_id: loadId,
+              trip_type: tripType,
+              distance_km: distKm,
+              asli_bachat: finalBachat,
+              pending_pod: podBal,
+            });
+          }
+        }
+
+        if (data.session?.profile) {
+          syncSessionState(data.session);
+          applyActiveTruck(state.activeTruckId);
+        }
+        renderRoiKpiStrip();
+        await fetchLoads();
+        const updatedTruck = getActiveTruck();
+        if (updatedTruck && updatedTruck.status === "ON_TRIP") {
+          showToast(`Load Booked! Truck is now ON TRIP → ${updatedTruck.destination_city || ""}`);
+        } else {
+          showToast("Load Booked! Truck status updated to LOADED RETURN.");
+        }
+      } catch (err) {
+        showToast("Booking fail ho gayi");
+      }
+    }
+
+    async function rateBrokerForLoad(loadId, tag) {
+      const load = state.loads.find((l) => l.id === loadId);
+      if (!load) return;
+      try {
+        const res = await fetch("/api/brokers/rate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            broker_name: load.broker_name,
+            tag,
+          }),
+        });
+        if (!res.ok) throw new Error(await extractApiError(res, "Broker rating failed"));
+        const data = await res.json();
+        const updatedBroker = data.broker;
+        const targetKey = load.broker_name.trim().toLowerCase();
+        state.loads.forEach((item) => {
+          if ((item.broker_name || "").trim().toLowerCase() === targetKey) {
+            item.broker_memory = updatedBroker;
+            item.payment_days = updatedBroker.avg_pay_days;
+          }
+        });
+        renderLoads();
+        await fetchLoads();
+        showToast(`${load.broker_name} rated: ${tag}`);
+      } catch (err) {
+        showToast(err?.message || "Broker rating save nahi ho paya");
+      }
+    }
+
+    async function recordPaymentFeedback(loadId, outcome) {
+      try {
+        const res = await fetch(`/api/loads/${encodeURIComponent(loadId)}/payment-feedback`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ outcome }),
+        });
+        if (!res.ok) throw new Error("Memory update failed");
+        await fetchLoads();
+        showToast(
+          outcome === "delayed_30_plus"
+            ? "Broker flagged risky (avg 34+ din)! Feed re-ranked."
+            : "Broker trust boosted (on-time pay)! Feed updated."
+        );
+      } catch (err) {
+        showToast("Broker memory update fail ho gaya");
+      }
+    }
+
+    async function openNegotiate(loadId) {
+      const load = state.loads.find((l) => l.id === loadId);
+      if (!load) return;
+      $("neg-broker-title").textContent = `${load.broker_name} (${formatINR(load.gross_rate_inr)} → ${formatINR(load.margin.target_rate)})`;
+      $("neg-body").innerHTML = `<div class="text-center py-8 text-sm font-semibold text-slate-500">Groq AI Hinglish WhatsApp counter-offer likh raha hai...</div>`;
+      $("negotiate-modal").classList.remove("hidden");
+
+      try {
+        const res = await fetch("/api/negotiate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            load_id: loadId,
+            mileage: state.settings.mileage,
+            diesel_rate: state.settings.diesel_rate,
+            toll_inr: state.settings.toll_inr,
+            bhatta_inr: state.settings.bhatta_inr,
+            min_margin_km: state.settings.min_margin_km,
+          }),
+        });
+        if (!res.ok) throw new Error("Negotiation error");
+        const data = await res.json();
+        state.telemetry = data.telemetry || state.telemetry;
+        renderTelemetry();
+
+        const rm = data.reaudit_margin;
+        const rv = data.reaudit_verdict;
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(data.counter_message)}`;
+        const floorBadge = data.meets_floor
+          ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">FLOOR PASS — LELO</span>`
+          : `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">FLOOR SE THODA KAM HAI</span>`;
+
+        $("neg-body").innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+              <span>Aapka Counter-Offer (${escapeHtml(data.detected_language || "Hinglish")} • ${data.groq_live ? "Groq Live" : "Template"})</span>
+              <span>Target: ${formatINR(data.target_rate)}</span>
+            </div>
+            <textarea id="neg-draft-msg" rows="3" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/50 p-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">${escapeHtml(data.counter_message)}</textarea>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="copy-neg-btn" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">
+                Copy Message
+              </button>
+              <a href="${waUrl}" target="_blank" rel="noopener" class="py-2.5 rounded-xl bg-[#25D366] hover:bg-emerald-500 text-slate-950 text-xs font-extrabold text-center">
+                Open WhatsApp →
+              </a>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-200 pt-3 space-y-2.5">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">Simulated Broker Reply (Halfway Counter)</div>
+            <div class="bg-slate-100 rounded-2xl rounded-tl-none p-3 text-sm text-slate-800 font-medium border border-slate-200">
+              "${escapeHtml(data.broker_reply)}"
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-700">Re-Audit @ ${formatINR(data.broker_halfway_rate)}</span>
+              ${floorBadge}
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center bg-white rounded-xl p-2 border border-slate-200">
+              <div>
+                <div class="text-[10px] text-slate-500 font-semibold">Naya Bhaada</div>
+                <div class="text-sm font-extrabold text-slate-900 tabular-nums">${formatINR(rm.gross_rate_inr)}</div>
+              </div>
+              <div class="border-x border-slate-200">
+                <div class="text-[10px] text-slate-500 font-semibold">Asli Bachat</div>
+                <div class="text-sm font-extrabold text-emerald-700 tabular-nums">${formatINR(rm.asli_bachat)}</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-500 font-semibold">Naya ₹/km</div>
+                <div class="text-sm font-extrabold ${data.meets_floor ? 'text-emerald-700' : 'text-amber-700'} tabular-nums">₹${Number(rm.bachat_per_km).toFixed(1)}/km</div>
+              </div>
+            </div>
+            <div class="text-xs text-slate-600 font-medium">
+              ${escapeHtml((rv.reasons || [])[0] || "")}
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="bookLoad('${escapeHtml(loadId)}', ${data.broker_halfway_rate})" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold">
+                Accept ${formatINR(data.broker_halfway_rate)}
+              </button>
+              <button type="button" onclick="document.getElementById('negotiate-modal').classList.add('hidden')" class="py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-extrabold">
+                ${formatINR(data.target_rate)} Pe Ade Raho
+              </button>
+            </div>
+          </div>
+        `;
+
+        $("copy-neg-btn").onclick = async () => {
+          try {
+            await navigator.clipboard.writeText($("neg-draft-msg").value);
+            showToast("WhatsApp message copied!");
+          } catch {
+            showToast("Message select karke copy karo");
+          }
+        };
+      } catch (err) {
+        $("neg-body").innerHTML = `<div class="text-center py-6 text-sm text-rose-600 font-bold">Counter-offer banane mein error aaya.</div>`;
+      }
+    }
+
+    function showIngestFeedback(msg, tone = "success") {
+      const box = $("ingest-feedback");
+      box.textContent = msg;
+      const toneMode = tone === true ? "error" : (tone === false ? "success" : tone);
+      if (toneMode === "error") {
+        box.className = "text-xs rounded-xl px-3 py-2 font-semibold bg-rose-50 text-rose-700 border border-rose-200";
+      } else if (toneMode === "warning") {
+        box.className = "text-xs rounded-xl px-3 py-2 font-semibold bg-amber-50 text-amber-800 border border-amber-200";
+      } else {
+        box.className = "text-xs rounded-xl px-3 py-2 font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
+      }
+      box.classList.remove("hidden");
+    }
+
+    async function extractApiError(res, fallbackMsg) {
+      let rawText = "";
+      try {
+        rawText = await res.text();
+        const data = JSON.parse(rawText);
+        if (Array.isArray(data.detail)) {
+          return data.detail.map((item) => item?.msg || JSON.stringify(item)).join("; ");
+        }
+        if (typeof data.detail === "string" && data.detail.trim()) return data.detail;
+        if (typeof data.error === "string" && data.error.trim()) return data.error;
+      } catch (_) {
+        if (rawText && rawText.trim().length < 240) return rawText.trim();
+      }
+      return `${fallbackMsg} (HTTP ${res.status})`;
+    }
+
+    async function handleIngestOutcome(data, fallbackMsg) {
+      state.lastParsedLoadId = data?.load?.id || null;
+      const autoSwitched = data?.auto_switched_truck;
+      const bannerEl = $("auto-switch-banner");
+      if (autoSwitched) {
+        if (data.session) syncSessionState(data.session);
+        applyActiveTruck(autoSwitched.id);
+        const switchMsg = `Auto-switched to ${autoSwitched.vehicle_number} (${autoSwitched.model_name || autoSwitched.truck_type} • ${autoSwitched.truck_type}) to match load`;
+        if (bannerEl) {
+          bannerEl.textContent = `🔄 ${switchMsg}`;
+          bannerEl.classList.remove("hidden");
+        }
+        showToast(switchMsg);
+      } else if (bannerEl) {
+        bannerEl.classList.add("hidden");
+      }
+
+      if (data?.load) {
+        updateHisabFromRouteAndTruck({
+          origin: data.load.origin,
+          destination: data.load.destination,
+          distanceKm: data.load.distance_km,
+          truck: getActiveTruck(),
+          isNewRoute: true,
+          showBhattaAlert: true,
+        });
+      }
+
+      const synced = await fetchLoads();
+      if (synced === false) {
+        showIngestFeedback(fallbackMsg, "warning");
+      } else {
+        reportParsedLoadFeedback(data);
+      }
+    }
+
+    function reportParsedLoadFeedback(data) {
+      const load = data?.load;
+      if (!load) {
+        showIngestFeedback("Load parsed, par details missing hain.", "warning");
+        return;
+      }
+      const truck = getActiveTruck();
+      const truckCity = truck ? (truck.current_city || truck.current_empty_city || "") : "";
+      const normLoadOrig = normalizeCityForMatch(load.origin);
+      const normTruckCity = normalizeCityForMatch(truckCity);
+      const matchesTruckCity = !normTruckCity || normLoadOrig === normTruckCity || normLoadOrig.includes(normTruckCity) || normTruckCity.includes(normLoadOrig);
+
+      const summary = `${load.origin} → ${load.destination} (${load.distance_km} km) • ${load.broker_name} • Bhaada ${formatINR(load.gross_rate_inr)}`;
+      if (!matchesTruckCity) {
+        showIngestFeedback(
+          `Parsed ${summary}. Note: ${truck.vehicle_number} abhi ${truckCity} mein hai — naya load card neeche recalculated Kharcha/Bachat ke saath dikh raha hai.`,
+          "warning"
+        );
+      } else {
+        showIngestFeedback(`${data.deduplicated ? "Updated load" : "Extracted load"}: ${summary}`, "success");
+      }
+    }
+
+    // Event Wiring
+    $("xray-toggle").addEventListener("change", (e) => {
+      state.xray = e.target.checked;
+      renderTelemetry();
+      renderLoads();
+    });
+
+    $("toggle-settings-btn").addEventListener("click", () => {
+      $("settings-form").classList.toggle("hidden");
+    });
+
+    if ($("bhatta-edit-btn")) {
+      $("bhatta-edit-btn").addEventListener("click", () => {
+        $("settings-form").classList.remove("hidden");
+        $("inp-bhatta").focus();
+        $("inp-bhatta").select();
+      });
+    }
+
+    if ($("bhatta-dismiss-btn")) {
+      $("bhatta-dismiss-btn").addEventListener("click", () => {
+        $("bhatta-auto-alert").classList.add("hidden");
+      });
+    }
+
+    ["diesel", "toll", "bhatta"].forEach((fieldKey) => {
+      const inp = $(`inp-${fieldKey}`);
+      if (inp) {
+        inp.addEventListener("input", () => {
+          state.hisabEditedPending[fieldKey] = true;
+        });
+      }
+    });
+
+    $("settings-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("settings-form").classList.add("hidden");
+
+      const dVal = parseFloat($("inp-diesel").value);
+      const tVal = parseFloat($("inp-toll").value);
+      const bVal = parseFloat($("inp-bhatta").value);
+
+      if (state.hisabEditedPending.diesel || (Number.isFinite(dVal) && Math.abs(dVal - state.hisabAutoValues.diesel) > 0.01)) {
+        state.hisabOverrides.diesel = true;
+      }
+      if (state.hisabEditedPending.toll || (Number.isFinite(tVal) && Math.abs(tVal - state.hisabAutoValues.toll) > 1)) {
+        state.hisabOverrides.toll = true;
+      }
+      if (state.hisabEditedPending.bhatta || (Number.isFinite(bVal) && Math.abs(bVal - state.hisabAutoValues.bhatta) > 1)) {
+        state.hisabOverrides.bhatta = true;
+      }
+      state.hisabEditedPending = { diesel: false, toll: false, bhatta: false };
+      if ($("bhatta-auto-alert")) $("bhatta-auto-alert").classList.add("hidden");
+
+      readSettingsFromInputs();
+      updateHisabBadges();
+
+      const truck = getActiveTruck();
+      if (truck) {
+        truck.mileage = state.settings.mileage;
+        truck.min_margin_km = state.settings.min_margin_km;
+        saveProfileToLocalStorage(state.profile, state.activeTruckId, state.todaysBachat);
+        renderFleetTabs();
+        renderActiveTruckPanel();
+        try {
+          await fetch("/api/fleet/update-truck-settings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              truck_id: truck.id,
+              mileage: truck.mileage,
+              min_margin_km: truck.min_margin_km,
+            }),
+          });
+        } catch (err) {
+          console.warn("Truck settings sync failed:", err);
+        }
+      }
+
+      await fetchLoads();
+      showToast(truck ? `${truck.vehicle_number} ka hisab update ho gaya!` : "Hisab update ho gaya!");
+    });
+
+    function switchIngestTab(tab) {
+      const panels = { text: "ingest-text-panel", img: "ingest-img-panel", voice: "ingest-voice-panel" };
+      const btns = { text: "tab-text-btn", img: "tab-img-btn", voice: "tab-voice-btn" };
+      Object.keys(panels).forEach((k) => {
+        const isActive = k === tab;
+        $(panels[k]).classList.toggle("hidden", !isActive);
+        $(btns[k]).className = isActive
+          ? "px-2.5 py-1.5 rounded-lg bg-white text-emerald-800 shadow-sm"
+          : "px-2.5 py-1.5 rounded-lg text-slate-600";
+      });
+    }
+
+    $("tab-text-btn").addEventListener("click", () => switchIngestTab("text"));
+    $("tab-img-btn").addEventListener("click", () => switchIngestTab("img"));
+    $("tab-voice-btn").addEventListener("click", () => switchIngestTab("voice"));
+
+    $("whatsapp-img-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      $("selected-file-name").textContent = file ? file.name : "PNG, JPG, WEBP supported";
+    });
+
+    $("whatsapp-voice-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      $("selected-voice-name").textContent = file ? file.name : ".ogg, .mp3, .wav, .m4a";
+    });
+
+    async function uploadVoiceBlobForParse(fileObj) {
+      const btn = $("ingest-voice-btn");
+      btn.disabled = true;
+      btn.textContent = "Groq Whisper sun raha hai...";
+      $("voice-transcript-box").classList.add("hidden");
+      try {
+        const formData = new FormData();
+        formData.append("file", fileObj);
+        const res = await fetch("/api/parse-voice", {
+          method: "POST",
+          body: formData,
+        });
+        if (!res.ok) {
+          throw new Error(await extractApiError(res, "Voice note parse failed"));
+        }
+        const data = await res.json();
+        if (data.transcript) {
+          $("voice-transcript-text").textContent = `"${data.transcript}"`;
+          $("voice-transcript-box").classList.remove("hidden");
+        }
+        $("whatsapp-voice-input").value = "";
+        $("selected-voice-name").textContent = ".ogg, .mp3, .wav, .m4a";
+        await handleIngestOutcome(data, "Voice transcribed, par ranked board refresh fail hua — Refresh dabao.");
+      } catch (err) {
+        showIngestFeedback(err?.message || "Voice note process nahi ho paya", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Transcribe & Check Voice Load";
+      }
+    }
+
+    $("ingest-voice-btn").addEventListener("click", async () => {
+      const file = $("whatsapp-voice-input").files?.[0];
+      if (!file) {
+        showIngestFeedback("Pehle WhatsApp voice note select karo ya Record Mic dabao.", "error");
+        return;
+      }
+      await uploadVoiceBlobForParse(file);
+    });
+
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let micStream = null;
+    let recordTimerId = null;
+
+    $("voice-record-btn").addEventListener("click", async () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        showIngestFeedback("Browser mic recording supported nahi hai — .ogg/.mp3 file upload karo.", "error");
+        return;
+      }
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "";
+        mediaRecorder = mimeType ? new MediaRecorder(micStream, { mimeType }) : new MediaRecorder(micStream);
+
+        const startTs = Date.now();
+        $("voice-record-label").textContent = "⏹️ Stop & Parse";
+        $("voice-record-btn").className = "flex flex-col items-center justify-center rounded-xl border-2 border-rose-400 bg-rose-50 p-3.5 text-center transition animate-pulse";
+        recordTimerId = setInterval(() => {
+          const secs = Math.floor((Date.now() - startTs) / 1000);
+          $("voice-record-sub").textContent = `Recording... ${secs}s (tap to finish)`;
+        }, 500);
+
+        mediaRecorder.ondataavailable = (evt) => {
+          if (evt.data && evt.data.size > 0) recordedChunks.push(evt.data);
+        };
+        mediaRecorder.onstop = async () => {
+          clearInterval(recordTimerId);
+          micStream?.getTracks().forEach((t) => t.stop());
+          $("voice-record-label").textContent = "🎙️ Record Mic";
+          $("voice-record-sub").textContent = "Speak Hinglish / Kannada / Marathi";
+          $("voice-record-btn").className = "flex flex-col items-center justify-center rounded-xl border-2 border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100 p-3.5 text-center transition";
+          const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          const voiceFile = new File([blob], "mic_voice_note.webm", { type: blob.type || "audio/webm" });
+          await uploadVoiceBlobForParse(voiceFile);
+        };
+        mediaRecorder.start();
+      } catch (err) {
+        clearInterval(recordTimerId);
+        micStream?.getTracks().forEach((t) => t.stop());
+        showIngestFeedback(`Mic permission error: ${err?.message || "Mic allow karo ya audio file upload karo."}`, "error");
+      }
+    });
+
+    $("ingest-text-btn").addEventListener("click", async () => {
+      const inputEl = $("whatsapp-text-input");
+      const text = (inputEl ? inputEl.value : "").trim();
+      if (text.length < 5) {
+        showIngestFeedback("Kam se kam 5 characters ka WhatsApp load message paste karo.", "error");
+        inputEl?.focus();
+        return;
+      }
+      const btn = $("ingest-text-btn");
+      btn.disabled = true;
+      btn.textContent = "Analyzing WhatsApp message...";
+      try {
+        const res = await fetch("/api/ingest-text", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text }),
+        });
+        if (!res.ok) {
+          throw new Error(await extractApiError(res, "WhatsApp message extract failed"));
+        }
+        const data = await res.json();
+        inputEl.value = "";
+        await handleIngestOutcome(data, "Load parsed hua, par ranked board refresh fail hua — Refresh dabao.");
+      } catch (err) {
+        showIngestFeedback(err?.message || "Text extract nahi ho paya — message format check karo.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Analyze / Extract Load";
+      }
+    });
+
+    $("ingest-img-btn").addEventListener("click", async () => {
+      const file = $("whatsapp-img-input").files?.[0];
+      if (!file) {
+        showIngestFeedback("Pehle WhatsApp screenshot select karo.", "error");
+        return;
+      }
+      const btn = $("ingest-img-btn");
+      btn.disabled = true;
+      btn.textContent = "GLM-OCR se photo padh rahe hain...";
+      try {
+        const formData = new FormData();
+        formData.append("file", file);
+        const res = await fetch("/api/ingest-image", {
+          method: "POST",
+          body: formData,
+        });
+        if (!res.ok) {
+          throw new Error(await extractApiError(res, "Screenshot OCR failed"));
+        }
+        const data = await res.json();
+        $("whatsapp-img-input").value = "";
+        $("selected-file-name").textContent = "PNG, JPG, WEBP supported";
+        await handleIngestOutcome(data, "Screenshot read hua, par ranked board refresh fail hua — Refresh dabao.");
+      } catch (err) {
+        showIngestFeedback(err?.message || "Screenshot padhne mein dikkat aayi", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Photo Padho & Margin Check Karo";
+      }
+    });
+
+    $("refresh-loads-btn").addEventListener("click", fetchLoads);
+
+    async function resetDemoAll() {
+      const res = await fetch("/api/reset", { method: "POST" });
+      const data = await res.json();
+      $("ingest-feedback").classList.add("hidden");
+      $("voice-transcript-box").classList.add("hidden");
+      state.broadcastByTruck = {};
+      state.bookedRoiLog = [];
+      if (data.session?.profile) {
+        syncSessionState(data.session);
+        applyActiveTruck(state.activeTruckId);
+      }
+      renderRoiKpiStrip();
+      await fetchLoads();
+      showToast("Demo fleet aur loads reset ho gaye");
+    }
+
+    $("reset-loads-btn").addEventListener("click", resetDemoAll);
+    $("reset-demo-header-btn").addEventListener("click", resetDemoAll);
+
+    $("close-neg-modal").addEventListener("click", () => {
+      $("negotiate-modal").classList.add("hidden");
+    });
+
+    $("close-profile-modal").addEventListener("click", () => {
+      $("profile-modal").classList.add("hidden");
+    });
+
+    // -------- Fleet Owner Onboarding, Live Fleet Cards & Multi-Truck Switcher --------
+    function saveProfileToLocalStorage(profile, activeTruckId, todaysBachat = state.todaysBachat, bookedRoiLog = state.bookedRoiLog) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ profile, activeTruckId, todaysBachat, bookedRoiLog }));
+      } catch (err) {
+        console.warn("localStorage unavailable:", err);
+      }
+    }
+
+    function getActiveTruck() {
+      if (!state.profile || !state.profile.trucks?.length) return null;
+      return state.profile.trucks.find((t) => t.id === state.activeTruckId) || state.profile.trucks[0];
+    }
+
+    function renderHeaderAndRouteSync() {
+      const truck = getActiveTruck();
+      if (!truck || !state.profile) return;
+
+      const status = truck.status || "EMPTY";
+      const city = truck.current_city || truck.current_empty_city || "Pune";
+      const home = state.profile.home_base_city;
+      const dest = truck.destination_city || city;
+
+      let routePill = `${city} → ${home}`;
+      let headerSub = `${city} → ${home} • ${truck.truck_type} (${truck.vehicle_number})`;
+      if (status === "AT_BASE") {
+        routePill = `Ready at ${home}`;
+        headerSub = `Ready at ${home} • ${truck.truck_type} (${truck.vehicle_number})`;
+      } else if (status === "ON_TRIP") {
+        routePill = `On Trip → ${dest}`;
+        headerSub = `Heading to ${dest} • ${truck.truck_type} (${truck.vehicle_number})`;
+      } else if (status === "LOADED_RETURN") {
+        routePill = `${city} → ${home} (Loaded)`;
+        headerSub = `Loaded Return → ${home} • ${truck.truck_type} (${truck.vehicle_number})`;
+      }
+
+      if ($("header-route-subtitle")) $("header-route-subtitle").textContent = headerSub;
+      const formattedCompany = String(state.profile.transport_name || "").replace(/\b([a-z])/g, (_, ch) => ch.toUpperCase());
+      $("fleet-owner-badge").textContent = `${formattedCompany} • Home: ${home}`;
+      $("my-fleet-active-route").textContent = routePill;
+      $("todays-bachat-badge").textContent = `Today's Fleet Bachat: ${formatINR(state.todaysBachat)}`;
+
+      const select = $("truck-select");
+      if (select) {
+        select.innerHTML = state.profile.trucks.map((t) => {
+          const tCity = t.current_city || t.current_empty_city || "Pune";
+          const tDest = t.destination_city || tCity;
+          const tStatus = t.status || "EMPTY";
+          const locLabel = tStatus === "AT_BASE" ? home : (tStatus === "ON_TRIP" ? tDest : tCity);
+          return `
+            <option value="${escapeHtml(t.id)}" ${t.id === state.activeTruckId ? "selected" : ""}>
+              ${escapeHtml(t.vehicle_number)} • ${escapeHtml(tStatus)} (${escapeHtml(locLabel)})
+            </option>`;
+        }).join("");
+      }
+    }
+
+    function syncSessionState(session) {
+      if (!session) return;
+      state.profile = session.profile || state.profile;
+      state.activeTruckId = session.active_truck_id || state.activeTruckId;
+      if (Array.isArray(session.booked_trips)) {
+        state.bookedRoiLog = session.booked_trips;
+      }
+      const computedBachat = Array.isArray(state.bookedRoiLog) && state.bookedRoiLog.length
+        ? state.bookedRoiLog.reduce((s, t) => s + (Number(t.asli_bachat ?? t.bachat) || 0), 0)
+        : Number(session.todays_fleet_bachat ?? state.todaysBachat ?? 0);
+      state.todaysBachat = computedBachat;
+      if (state.profile) {
+        saveProfileToLocalStorage(state.profile, state.activeTruckId, state.todaysBachat, state.bookedRoiLog);
+      }
+      renderHeaderAndRouteSync();
+      renderRoiKpiStrip();
+      renderFleetTabs();
+      renderActiveTruckPanel();
+      renderContextBelowFold();
+    }
+
+    function applyActiveTruck(truckId, options = {}) {
+      if (!state.profile || !state.profile.trucks?.length) return;
+      const truck = state.profile.trucks.find((t) => t.id === truckId) || state.profile.trucks[0];
+      const home = state.profile.home_base_city || "Hyderabad";
+      const city = truck.current_city || truck.current_empty_city || home;
+      const status = truck.status || "EMPTY";
+      let dest = home;
+      if (status === "AT_BASE" && canonicalCityKey(city) === canonicalCityKey(home)) {
+        const dState = getDispatchState(truck.id);
+        dest = (dState?.custom || "").trim() || dState?.preset || home;
+      }
+
+      const pinnedLoad = state.lastParsedLoadId
+        ? (state.loads || []).find((l) => l.id === state.lastParsedLoadId)
+        : null;
+      const routeOrigin = pinnedLoad ? pinnedLoad.origin : city;
+      const routeDest = pinnedLoad ? pinnedLoad.destination : dest;
+      const routeDist = pinnedLoad ? pinnedLoad.distance_km : estimateRouteDistanceClient(routeOrigin, routeDest);
+
+      state.activeTruckId = truck.id;
+      state.settings.origin = city;
+      state.settings.destination = home;
+      state.settings.truck_type = truck.truck_type;
+      state.settings.max_payload_tons = Number(truck.max_payload_tons) || 17.5;
+      state.settings.mileage = Number(truck.mileage) || 4.0;
+      state.settings.min_margin_km = Number(truck.min_margin_km) || 18;
+
+      $("inp-mileage").value = state.settings.mileage;
+      $("inp-floor").value = state.settings.min_margin_km;
+      $("settings-truck-label").textContent = `Aapki Gaadi Ka Hisab • ${truck.vehicle_number}`;
+
+      updateHisabFromRouteAndTruck({
+        origin: routeOrigin,
+        destination: routeDest,
+        distanceKm: routeDist,
+        truck,
+        isNewRoute: Boolean(options.isNewRoute),
+        showBhattaAlert: Boolean(options.showBhattaAlert),
+      });
+
+      renderHeaderAndRouteSync();
+      renderFleetTabs();
+      renderActiveTruckPanel();
+      renderContextBelowFold();
+      saveProfileToLocalStorage(state.profile, state.activeTruckId, state.todaysBachat, state.bookedRoiLog);
+    }
+
+    function renderFleetTabs() {
+      if (!state.profile || !state.profile.trucks) return;
+      const trucks = state.profile.trucks;
+      $("my-fleet-heading").textContent = `My Fleet (${trucks.length} ${trucks.length === 1 ? "Truck" : "Trucks"})`;
+      const row = $("fleet-tabs-row");
+      const home = state.profile.home_base_city;
+
+      row.innerHTML = trucks.map((t) => {
+        const status = t.status || "EMPTY";
+        const city = t.current_city || t.current_empty_city || "Pune";
+        const dest = t.destination_city || city;
+        const isActive = t.id === state.activeTruckId;
+
+        let dotClass = "bg-amber-500";
+        let badgeLabel = "EMPTY";
+        let badgeStyle = "bg-amber-100 text-rose-800 border-amber-300";
+        let subCityText = `Empty in ${city}`;
+
+        if (status === "AT_BASE") {
+          dotClass = "bg-slate-500";
+          badgeLabel = "AT BASE";
+          badgeStyle = "bg-slate-100 text-slate-700 border-slate-300";
+          subCityText = `Ready at ${home}`;
+        } else if (status === "ON_TRIP") {
+          dotClass = "bg-blue-500";
+          badgeLabel = "ON TRIP";
+          badgeStyle = "bg-blue-50 text-blue-700 border-blue-200";
+          subCityText = `Loaded Outbound → ${dest}`;
+        } else if (status === "LOADED_RETURN") {
+          dotClass = "bg-emerald-500";
+          badgeLabel = "LOADED";
+          badgeStyle = "bg-emerald-100 text-emerald-800 border-emerald-300";
+          subCityText = `Returning → ${home}`;
+        }
+
+        const cardCls = isActive
+          ? "border-2 border-emerald-600 bg-emerald-50/70 shadow-sm"
+          : "border border-slate-200 bg-white hover:bg-slate-50";
+
+        return `
+          <button type="button" onclick="switchTruck('${escapeHtml(t.id)}')" class="shrink-0 w-[285px] text-left rounded-2xl p-3 transition ${cardCls}">
+            <div class="mb-1.5 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[10px] font-black tracking-wide ${badgeStyle}">
+                <span class="w-1.5 h-1.5 rounded-full ${dotClass} ${status === 'EMPTY' ? 'animate-pulse' : ''}"></span>
+                ${escapeHtml(badgeLabel)}
+              </span>
+              <span class="text-[10px] font-bold text-slate-400 truncate">${escapeHtml(subCityText)}</span>
+            </div>
+            <div class="text-sm font-black text-slate-900 leading-tight">${escapeHtml(t.vehicle_number)}</div>
+            <div class="text-[11px] font-bold text-slate-700 leading-snug mt-1">
+              ${escapeHtml(t.model_name || "Truck")}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">${escapeHtml(t.truck_type)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10px] font-extrabold text-emerald-800">${Number(t.max_payload_tons || 17.5)}T Max</span>
+            </div>
+          </button>`;
+      }).join("");
+    }
+
+    function renderActiveTruckPanel() {
+      const panel = $("active-truck-panel");
+      const truck = getActiveTruck();
+      if (!truck || !state.profile) {
+        panel.innerHTML = "";
+        return;
+      }
+
+      const status = truck.status || "EMPTY";
+      const city = truck.current_city || truck.current_empty_city || "Pune";
+      const home = state.profile.home_base_city;
+      const dest = truck.destination_city || city;
+
+      let routeVisual = `${escapeHtml(city)} → ${escapeHtml(home)}`;
+      if (status === "AT_BASE") {
+        routeVisual = `At ${escapeHtml(home)} <span class="text-slate-400 font-semibold">(Main Office)</span>`;
+      } else if (status === "ON_TRIP") {
+        routeVisual = `${escapeHtml(home)} → ${escapeHtml(dest)} <span class="text-blue-600 font-semibold">(Outbound)</span>`;
+      }
+
+      let outboundBadgeHtml = "";
+      if (status === "ON_TRIP") {
+        const extraDetails = [];
+        if (truck.outbound_rate_inr) extraDetails.push(formatINR(truck.outbound_rate_inr));
+        if (truck.outbound_broker) extraDetails.push(truck.outbound_broker);
+        const detailSuffix = extraDetails.length ? ` • ${extraDetails.join(" • ")}` : "";
+        outboundBadgeHtml = `
+          <div class="inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 text-xs font-bold">
+            <span class="font-black text-blue-700">Loaded Outbound → ${escapeHtml(dest)}</span>
+            ${detailSuffix ? `<span class="text-blue-800">${escapeHtml(detailSuffix)}</span>` : ""}
+          </div>`;
+      }
+
+      let badgeHtml = "";
+      let primaryActionHtml = "";
+
+      if (status === "AT_BASE") {
+        badgeHtml = `<span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-300 text-xs font-black tracking-wide">AT BASE</span>`;
+        primaryActionHtml = `
+          <span class="text-xs font-semibold text-slate-500">Paste WhatsApp load or quick-dispatch below</span>`;
+      } else if (status === "ON_TRIP") {
+        badgeHtml = `<span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-xs font-black tracking-wide">ON TRIP</span>`;
+        primaryActionHtml = `
+          <button type="button" onclick="unloadTruck('${escapeHtml(truck.id)}')" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold shadow-sm transition">
+            Mark Unloaded
+          </button>`;
+      } else if (status === "LOADED_RETURN") {
+        badgeHtml = `<span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-black tracking-wide">LOADED RETURN</span>`;
+        primaryActionHtml = `
+          <button type="button" onclick="reachedHome('${escapeHtml(truck.id)}')" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-sm transition">
+            Reached Home
+          </button>`;
+      } else {
+        badgeHtml = `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-rose-800 border border-amber-300 text-xs font-black tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-rose-600 animate-pulse"></span>
+            EMPTY — NEEDS LOAD
+          </span>`;
+        primaryActionHtml = `
+          <button type="button" onclick="fetchLoads()" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-[#075E54] hover:bg-emerald-800 text-white text-sm font-extrabold shadow-sm transition">
+            Refresh Return Loads
+          </button>`;
+      }
+
+      panel.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+          <!-- Left: Vehicle Identity & Route -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xl font-black tracking-tight text-slate-900">${escapeHtml(truck.vehicle_number)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold">
+                ${escapeHtml(truck.model_name || truck.truck_type)}
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
+                ${escapeHtml(truck.truck_type)} • ${Number(truck.max_payload_tons || 17.5)}T Max
+              </span>
+            </div>
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-600">
+                ${truck.mileage} km/L • Floor ₹${truck.min_margin_km}/km
+              </span>
+            </div>
+            <div class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5 pt-0.5">
+              <span>${routeVisual}</span>
+            </div>
+            ${outboundBadgeHtml}
+          </div>
+
+          <!-- Right: Single Bold Status Badge + 1 Relevant Primary Action -->
+          <div class="flex flex-col items-start sm:items-end justify-center gap-3 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
+            <div>${badgeHtml}</div>
+            <div class="w-full sm:w-auto flex sm:justify-end">${primaryActionHtml}</div>
+          </div>
+        </div>`;
+    }
+
+    function renderContextBelowFold() {
+      const truck = getActiveTruck();
+      const viewEmpty = $("view-empty");
+      const viewIdleTrip = $("view-idle-trip");
+      const viewLoaded = $("view-loaded-return");
+
+      if (!truck || !state.profile) {
+        viewEmpty.classList.remove("hidden");
+        viewIdleTrip.classList.add("hidden");
+        viewLoaded.classList.add("hidden");
+        return;
+      }
+
+      const status = truck.status || "EMPTY";
+      const city = truck.current_city || truck.current_empty_city || "Pune";
+      const dest = truck.destination_city || city;
+      const home = state.profile.home_base_city;
+
+      if (status === "AT_BASE") {
+        viewEmpty.classList.remove("hidden");
+        viewLoaded.classList.add("hidden");
+        viewIdleTrip.classList.remove("hidden");
+
+        const dState = getDispatchState(truck.id);
+        const quickCities = ["Pune", "Mumbai", "Bangalore", "Chennai", "Solapur"];
+        const hasCustom = Boolean(dState.custom && dState.custom.trim());
+
+        viewIdleTrip.innerHTML = `
+          <div id="fast-dispatch-card" class="bg-slate-50 rounded-2xl border border-slate-200 px-3.5 py-2.5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-extrabold text-slate-700 mr-1">Already have a load?</span>
+                ${quickCities.map((c) => {
+                  const active = !hasCustom && dState.preset === c;
+                  return `
+                    <button type="button" data-dispatch-pill="${escapeHtml(c)}" onclick="selectDispatchCity('${escapeHtml(truck.id)}', '${escapeHtml(c)}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${active ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                      ${escapeHtml(c)}
+                    </button>`;
+                }).join("")}
+                <input id="dispatch-custom-city-${escapeHtml(truck.id)}" type="text" value="${escapeHtml(dState.custom)}" placeholder="Custom city..." oninput="onCustomDispatchCity('${escapeHtml(truck.id)}', this.value)" class="w-24 sm:w-28 rounded-full border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              </div>
+              <button type="button" onclick="confirmDispatch('${escapeHtml(truck.id)}')" class="shrink-0 w-full md:w-auto min-h-[36px] px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+                Dispatch Loaded →
+              </button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (status === "ON_TRIP") {
+        viewEmpty.classList.add("hidden");
+        viewLoaded.classList.add("hidden");
+        viewIdleTrip.classList.remove("hidden");
+        renderOnTripBroadcastView(viewIdleTrip, truck, dest, home);
+        return;
+      }
+
+      if (status === "LOADED_RETURN") {
+        viewEmpty.classList.add("hidden");
+        viewIdleTrip.classList.add("hidden");
+        viewLoaded.classList.remove("hidden");
+
+        const bookedLoad = state.loads.find((l) => l.id === truck.booked_load_id)
+          || state.loads.find((l) => l.booked);
+
+        if (bookedLoad) {
+          const lockedLoad = { ...bookedLoad, booked: true };
+          viewLoaded.innerHTML = `
+            <div class="px-1 flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-emerald-800">Locked-In Return Load</h3>
+              <span class="text-xs font-bold text-slate-500">Tap Reached Home once delivered</span>
+            </div>
+            ${buildLoadCardHtml(lockedLoad, 0)}`;
+        } else {
+          viewLoaded.innerHTML = `
+            <div class="bg-white rounded-2xl shadow-sm border border-emerald-200 p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black uppercase text-emerald-700">Locked-In Return Load</span>
+                <span class="text-base font-extrabold text-emerald-700 tabular-nums">+${formatINR(truck.booked_bachat || 0)} Asli Bachat</span>
+              </div>
+              <div class="text-sm font-extrabold text-slate-900">${escapeHtml(truck.booked_broker || "Booked Broker")}</div>
+              <div class="text-xs text-slate-600 font-semibold">${escapeHtml(city)} → ${escapeHtml(home)} • Agreed Bhaada: ${formatINR(truck.booked_rate_inr || 0)}</div>
+            </div>`;
+        }
+        return;
+      }
+
+      // EMPTY -> Show Alert Strip + Ranked Return Loads Feed
+      viewIdleTrip.classList.add("hidden");
+      viewLoaded.classList.add("hidden");
+      viewEmpty.classList.remove("hidden");
+    }
+
+    function getBroadcastState(truckId) {
+      if (!state.broadcastByTruck[truckId]) {
+        const pref = state.profile?.preferred_language || "Hinglish";
+        const allowed = ["Hinglish", "English", "Kannada", "Hindi"];
+        state.broadcastByTruck[truckId] = {
+          eta: "Today 4–7 PM",
+          customEta: "",
+          openDirect: true,
+          openLegWise: true,
+          openPtl: true,
+          language: allowed.includes(pref) ? pref : "Hinglish",
+          sent: false,
+          customMessage: null,
+        };
+      }
+      return state.broadcastByTruck[truckId];
+    }
+
+    function buildPreArrivalMessage(truck, home, dest, bState) {
+      const etaLabel = bState.eta === "Custom Window"
+        ? (bState.customEta.trim() || "Custom Window")
+        : bState.eta;
+      const prefs = [];
+      if (bState.openDirect) prefs.push(`Direct to ${home}`);
+      if (bState.openLegWise) prefs.push("Leg-Wise / Halfway");
+      if (bState.openPtl) prefs.push("Part-Load (PTL)");
+      const prefStr = prefs.length ? prefs.join(", ") : `Any suitable return load towards ${home}`;
+      const lang = bState.language || "Hinglish";
+
+      if (lang === "English") {
+        return (
+          `Hello! ${truck.vehicle_number} (${truck.truck_type}) is heading to ${dest}. ` +
+          `Expected availability: ${etaLabel} (subject to unloading).\n` +
+          `Looking for return load to ${home} — Open to: ${prefStr}. Please share best rate.`
+        );
+      }
+      if (lang === "Kannada") {
+        return (
+          `ನಮಸ್ಕಾರ! ${truck.vehicle_number} (${truck.truck_type}) ಗಾಡಿ ${dest} ಗೆ ಬರುತ್ತಿದೆ. ` +
+          `ಲಭ್ಯತೆ: ${etaLabel} (ಅನ್‌ಲೋಡಿಂಗ್‌ಗೆ ಒಳಪಟ್ಟಿರುತ್ತದೆ / subject to unloading).\n` +
+          `${home} ಗೆ ವಾಪಸ್ ಲೋಡ್ ಬೇಕು — ಆಯ್ಕೆಗಳು: ${prefStr}. ಉತ್ತಮ ದರ ತಿಳಿಸಿ.`
+        );
+      }
+      if (lang === "Hindi") {
+        return (
+          `नमस्ते! गाड़ी ${truck.vehicle_number} (${truck.truck_type}) ${dest} पहुँच रही है। ` +
+          `उपलब्धता: ${etaLabel} (अनलोडिंग के हिसाब से / subject to unloading)।\n` +
+          `${home} के लिए रिटर्न लोड चाहिए — विकल्प: ${prefStr}। कृपया सही भाड़ा बताएं।`
+        );
+      }
+      // Hinglish (default)
+      return (
+        `Namaste! Gaadi ${truck.vehicle_number} (${truck.truck_type}) ${dest} pahunch rahi hai. ` +
+        `Ready time: ${etaLabel} (subject to unloading).\n` +
+        `${home} wapsi ke liye return load chahiye — Open to: ${prefStr}. Best bhaada bhejiye.`
+      );
+    }
+
+    function buildPreArrivalDelayMessage(truck, dest, home, lang, delayLabel) {
+      if (lang === "English") {
+        return `Update on ${truck.vehicle_number} (${truck.truck_type}) heading to ${dest}: unloading/transit is running late by ${delayLabel}. Will share exact return loading time towards ${home} shortly. Sorry for the delay.`;
+      }
+      if (lang === "Kannada") {
+        return `${truck.vehicle_number} (${truck.truck_type}) ${dest} ಟ್ರಿಪ್ ಅಪ್‌ಡೇಟ್: ಅನ್‌ಲೋಡಿಂಗ್ ಸ್ವಲ್ಪ ತಡವಾಗುತ್ತಿದೆ (${delayLabel} ವಿಳಂಬ). ${home} ಕಡೆ ಲೋಡಿಂಗ್ ಸಮಯ ಶೀಘ್ರದಲ್ಲೇ ತಿಳಿಸುತ್ತೇವೆ. ಕ್ಷಮಿಸಿ.`;
+      }
+      if (lang === "Hindi") {
+        return `${truck.vehicle_number} (${truck.truck_type}) ${dest} अपडेट: अनलोडिंग में ${delayLabel} की देरी हो रही है। ${home} वापसी के लिए लोडिंग टाइम जल्द कन्फर्म करते हैं। असुविधा के लिए खेद है।`;
+      }
+      return `Update (${truck.vehicle_number} • ${truck.truck_type} at ${dest}): Unloading me ${delayLabel} delay ho raha hai. ${home} wapsi loading time thodi der me confirm karte hain. Sorry for delay.`;
+    }
+
+    function renderOnTripBroadcastView(container, truck, dest, home) {
+      const bState = getBroadcastState(truck.id);
+      const activeMsg = bState.customMessage !== null
+        ? bState.customMessage
+        : buildPreArrivalMessage(truck, home, dest, bState);
+      const waHref = `https://wa.me/?text=${encodeURIComponent(activeMsg)}`;
+
+      const etaOptions = ["Today 4–7 PM", "Tomorrow 10 AM – 2 PM", "Custom Window"];
+      const langs = ["Hinglish", "English", "Kannada", "Hindi"];
+
+      container.innerHTML = `
+        <div class="space-y-3">
+          <!-- Pre-Arrival Return Load Broadcast Card -->
+          <section id="prearrival-card" class="bg-white rounded-2xl shadow-sm border ${bState.sent ? 'border-emerald-300' : 'border-blue-200'} overflow-hidden">
+            <div class="px-4 py-3 ${bState.sent ? 'bg-emerald-50 border-b border-emerald-200' : 'bg-blue-50/70 border-b border-blue-100'} flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Find Return Load Before Arrival</h3>
+                <p class="text-[11px] font-semibold text-slate-600">${escapeHtml(truck.vehicle_number)} heading to ${escapeHtml(dest)} • Lock return to ${escapeHtml(home)} early</p>
+              </div>
+              ${bState.sent
+                ? `<span id="broadcast-sent-badge" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">Broadcast Sent ✓</span>`
+                : `<span class="shrink-0 px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-[11px] font-extrabold">Pre-Arrival</span>`}
+            </div>
+
+            <div class="p-4 space-y-4">
+              <!-- Arrival Window (ETA) -->
+              <div class="space-y-1.5">
+                <div class="text-xs font-extrabold text-slate-700">Arrival Window (ETA)</div>
+                <div class="flex flex-wrap gap-2">
+                  ${etaOptions.map((opt) => {
+                    const active = bState.eta === opt;
+                    return `
+                      <button type="button" onclick="updateBroadcastField('${escapeHtml(truck.id)}', 'eta', '${escapeHtml(opt)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${active ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                        ${escapeHtml(opt)}
+                      </button>`;
+                  }).join("")}
+                </div>
+                ${bState.eta === "Custom Window" ? `
+                  <input id="prearrival-custom-eta" type="text" value="${escapeHtml(bState.customEta)}" placeholder="e.g. Today 8–10 PM or Tomorrow 6 AM" oninput="updateBroadcastCustomEta('${escapeHtml(truck.id)}', this.value)" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600" />` : ""}
+              </div>
+
+              <!-- Open To Checkboxes -->
+              <div class="space-y-1.5">
+                <div class="text-xs font-extrabold text-slate-700">Open To</div>
+                <div class="flex flex-wrap gap-2">
+                  <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 cursor-pointer">
+                    <input type="checkbox" ${bState.openDirect ? "checked" : ""} onchange="updateBroadcastField('${escapeHtml(truck.id)}', 'openDirect', this.checked)" class="rounded text-emerald-600 focus:ring-emerald-600" />
+                    <span>Direct to ${escapeHtml(home)}</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 cursor-pointer">
+                    <input type="checkbox" ${bState.openLegWise ? "checked" : ""} onchange="updateBroadcastField('${escapeHtml(truck.id)}', 'openLegWise', this.checked)" class="rounded text-emerald-600 focus:ring-emerald-600" />
+                    <span>Leg-Wise / Halfway</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 cursor-pointer">
+                    <input type="checkbox" ${bState.openPtl ? "checked" : ""} onchange="updateBroadcastField('${escapeHtml(truck.id)}', 'openPtl', this.checked)" class="rounded text-emerald-600 focus:ring-emerald-600" />
+                    <span>Part-Load (PTL)</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Language Toggle -->
+              <div class="space-y-1.5">
+                <div class="text-xs font-extrabold text-slate-700">Message Language</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${langs.map((lg) => {
+                    const active = bState.language === lg;
+                    return `
+                      <button type="button" onclick="updateBroadcastField('${escapeHtml(truck.id)}', 'language', '${lg}')" class="px-3 py-1 rounded-full text-xs font-bold border transition ${active ? 'bg-[#075E54] text-white border-[#075E54]' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                        ${lg}
+                      </button>`;
+                  }).join("")}
+                </div>
+              </div>
+
+              <!-- Live Editable WhatsApp Message Preview -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-slate-700">WhatsApp Broadcast Preview (Editable)</span>
+                  <span class="text-[10px] font-semibold text-slate-400">Always notes subject to unloading</span>
+                </div>
+                <textarea id="prearrival-msg" rows="3" oninput="onPreArrivalMsgEdit('${escapeHtml(truck.id)}', this.value)" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/40 p-3 text-xs sm:text-sm font-medium text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">${escapeHtml(activeMsg)}</textarea>
+                <div class="grid grid-cols-3 gap-2">
+                  <a id="prearrival-wa-btn" href="${waHref}" target="_blank" rel="noopener" onclick="markBroadcastSent('${escapeHtml(truck.id)}')" class="col-span-2 min-h-[44px] rounded-xl bg-[#25D366] hover:bg-emerald-500 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center justify-center shadow-sm transition">
+                    Send on WhatsApp
+                  </a>
+                  <button type="button" onclick="copyPreArrivalMsg()" class="col-span-1 min-h-[44px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-extrabold transition">
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <!-- Running Late / Update Broker Strip (Revealed after Send on WhatsApp) -->
+              ${bState.sent ? `
+                <div id="running-late-strip" class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-amber-900">Running Late? Update Broker</span>
+                    <span class="text-[10px] font-bold text-amber-700">${escapeHtml(bState.language)}</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="sendDelayUpdate('${escapeHtml(truck.id)}', '+2 hrs')" class="py-2 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold transition">
+                      +2 hrs
+                    </button>
+                    <button type="button" onclick="sendDelayUpdate('${escapeHtml(truck.id)}', '+4 hrs')" class="py-2 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold transition">
+                      +4 hrs
+                    </button>
+                    <button type="button" onclick="sendDelayUpdate('${escapeHtml(truck.id)}', 'Next Day')" class="py-2 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold transition">
+                      Next Day
+                    </button>
+                  </div>
+                </div>` : ""}
+            </div>
+          </section>
+        </div>`;
+    }
+
+    function updateBroadcastField(truckId, field, value) {
+      const bState = getBroadcastState(truckId);
+      bState[field] = value;
+      bState.customMessage = null;
+      renderContextBelowFold();
+    }
+
+    function updateBroadcastCustomEta(truckId, value) {
+      const bState = getBroadcastState(truckId);
+      bState.customEta = value;
+      bState.customMessage = null;
+      const truck = getActiveTruck();
+      if (!truck || !state.profile) return;
+      const dest = truck.destination_city || truck.current_city || "Pune";
+      const msg = buildPreArrivalMessage(truck, state.profile.home_base_city, dest, bState);
+      const ta = $("prearrival-msg");
+      const waBtn = $("prearrival-wa-btn");
+      if (ta) ta.value = msg;
+      if (waBtn) waBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    function onPreArrivalMsgEdit(truckId, value) {
+      const bState = getBroadcastState(truckId);
+      bState.customMessage = value;
+      const waBtn = $("prearrival-wa-btn");
+      if (waBtn) waBtn.href = `https://wa.me/?text=${encodeURIComponent(value)}`;
+    }
+
+    function markBroadcastSent(truckId) {
+      const bState = getBroadcastState(truckId);
+      bState.sent = true;
+      setTimeout(() => {
+        renderContextBelowFold();
+        showToast("Broadcast Sent ✓ — Running Late strip ready!");
+      }, 100);
+    }
+
+    async function copyPreArrivalMsg() {
+      const ta = $("prearrival-msg");
+      if (!ta) return;
+      try {
+        await navigator.clipboard.writeText(ta.value);
+        showToast("Broadcast message copied!");
+      } catch {
+        showToast("Message select karke copy karo");
+      }
+    }
+
+    function sendDelayUpdate(truckId, delayLabel) {
+      const truck = getActiveTruck();
+      if (!truck || !state.profile) return;
+      const bState = getBroadcastState(truckId);
+      const dest = truck.destination_city || truck.current_city || "Pune";
+      const delayMsg = buildPreArrivalDelayMessage(truck, dest, state.profile.home_base_city, bState.language, delayLabel);
+      window.open(`https://wa.me/?text=${encodeURIComponent(delayMsg)}`, "_blank", "noopener");
+      showToast(`Delay update (${delayLabel}) opened in WhatsApp!`);
+    }
+
+    function getDispatchState(truckId) {
+      if (!state.dispatchCityByTruck[truckId]) {
+        state.dispatchCityByTruck[truckId] = { preset: "Pune", custom: "" };
+      }
+      return state.dispatchCityByTruck[truckId];
+    }
+
+    function selectDispatchCity(truckId, city) {
+      const dState = getDispatchState(truckId);
+      dState.preset = city;
+      dState.custom = "";
+      renderContextBelowFold();
+      const truck = getActiveTruck();
+      if (truck && truck.id === truckId) {
+        const originCity = truck.current_city || truck.current_empty_city || state.profile?.home_base_city || "Hyderabad";
+        updateHisabFromRouteAndTruck({
+          origin: originCity,
+          destination: city,
+          distanceKm: estimateRouteDistanceClient(originCity, city),
+          truck,
+          isNewRoute: true,
+          showBhattaAlert: true,
+        });
+        fetchLoads();
+      }
+    }
+
+    function onCustomDispatchCity(truckId, value) {
+      const dState = getDispatchState(truckId);
+      dState.custom = value;
+      const hasCustom = Boolean(value && value.trim());
+      document.querySelectorAll("#fast-dispatch-card [data-dispatch-pill]").forEach((btn) => {
+        const isPreset = !hasCustom && btn.getAttribute("data-dispatch-pill") === dState.preset;
+        btn.className = `px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${isPreset ? "bg-blue-600 text-white border-blue-600 shadow-sm" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"}`;
+      });
+    }
+
+    async function confirmDispatch(truckId) {
+      const dState = getDispatchState(truckId);
+      const customEl = $(`dispatch-custom-city-${truckId}`);
+      const customVal = (customEl ? customEl.value : dState.custom || "").trim();
+      const destinationCity = customVal || (dState.preset || "").trim();
+
+      if (destinationCity.length < 2) {
+        showToast("Destination city select or enter karo");
+        customEl?.focus();
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/fleet/dispatch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            truck_id: truckId,
+            destination_city: destinationCity,
+          }),
+        });
+        if (!res.ok) throw new Error("Dispatch failed");
+        const data = await res.json();
+        delete state.dispatchCityByTruck[truckId];
+        syncSessionState(data.session);
+        applyActiveTruck(truckId);
+        showToast(`${data.truck.vehicle_number} Loaded Outbound → ${destinationCity}`);
+      } catch (err) {
+        showToast("Dispatch fail ho gaya");
+      }
+    }
+
+    async function unloadTruck(truckId) {
+      try {
+        const res = await fetch("/api/fleet/unload", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ truck_id: truckId }),
+        });
+        if (!res.ok) throw new Error("Unload failed");
+        const data = await res.json();
+        delete state.broadcastByTruck[truckId];
+        syncSessionState(data.session);
+        applyActiveTruck(truckId);
+        await fetchLoads();
+        showToast(`${data.truck.vehicle_number} unloaded at ${data.route.origin} — showing return loads!`);
+      } catch (err) {
+        showToast("Status update fail ho gaya");
+      }
+    }
+
+    async function reachedHome(truckId) {
+      try {
+        const res = await fetch("/api/fleet/reached-home", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ truck_id: truckId }),
+        });
+        if (!res.ok) throw new Error("Reached home failed");
+        const data = await res.json();
+        delete state.broadcastByTruck[truckId];
+        syncSessionState(data.session);
+        applyActiveTruck(truckId);
+        showToast(`Reached Home! +${formatINR(data.earned_bachat)} added to Today's Fleet Bachat.`);
+      } catch (err) {
+        showToast("Update fail ho gaya");
+      }
+    }
+
+    async function switchTruck(truckId) {
+      state.lastParsedLoadId = null;
+      if ($("auto-switch-banner")) $("auto-switch-banner").classList.add("hidden");
+      applyActiveTruck(truckId);
+      try {
+        await fetch("/api/fleet/select-truck", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ truck_id: truckId }),
+        });
+      } catch (err) {
+        console.warn("Truck sync failed:", err);
+      }
+      const truck = getActiveTruck();
+      if (truck && (truck.status === "EMPTY" || truck.status === "AT_BASE" || truck.status === "LOADED_RETURN")) {
+        await fetchLoads();
+      }
+      if (truck) {
+        const city = truck.current_city || truck.current_empty_city;
+        showToast(`Selected ${truck.vehicle_number} (${city})`);
+      }
+    }
+
+    function enterAppWithSession(session) {
+      state.profile = session.profile;
+      state.activeTruckId = session.active_truck_id || session.profile.trucks[0].id;
+      if (Array.isArray(session.booked_trips)) {
+        state.bookedRoiLog = session.booked_trips;
+      }
+      state.todaysBachat = Number(session.todays_fleet_bachat ?? 0);
+      $("onboarding-screen").classList.add("hidden");
+      $("app-shell").classList.remove("hidden");
+      applyActiveTruck(state.activeTruckId);
+      renderRoiKpiStrip();
+      fetchLoads();
+    }
+
+    function showOnboardingScreen(prefillProfile = null) {
+      $("app-shell").classList.add("hidden");
+      $("onboarding-screen").classList.remove("hidden");
+      showOnboardingStep(1);
+
+      if (prefillProfile) {
+        $("ob-owner-name").value = prefillProfile.owner_name || "";
+        $("ob-mobile").value = (prefillProfile.mobile || "").replace(/^\+91\s*/, "");
+        $("ob-transport-name").value = prefillProfile.transport_name || "";
+        $("ob-home-base").value = prefillProfile.home_base_city || "Hyderabad";
+        $("ob-language").value = prefillProfile.preferred_language || "Hinglish";
+        $("ob-fleet-size").value = prefillProfile.fleet_size || prefillProfile.trucks?.length || 1;
+        state.draftTrucks = JSON.parse(JSON.stringify(prefillProfile.trucks || []));
+      } else {
+        state.draftTrucks = [];
+      }
+      applyTruckPresetToInputs($("ob-truck-model").value, "ob-truck-type", "ob-truck-payload", "ob-truck-mileage");
+      $("ob-truck-num").value = "";
+      renderDraftTrucks();
+    }
+
+    function showOnboardingStep(step) {
+      if (step === 1) {
+        $("ob-step-1").classList.remove("hidden");
+        $("ob-step-2").classList.add("hidden");
+        $("ob-step-title").textContent = "Step 1 of 2 — Owner & Main Office";
+        $("ob-dot-1").className = "w-6 h-1.5 rounded-full bg-[#075E54]";
+        $("ob-dot-2").className = "w-6 h-1.5 rounded-full bg-slate-300";
+      } else {
+        const chosenBase = $("ob-home-base").value || "Hyderabad";
+        const baseOpt = $("ob-truck-city")?.querySelector('option[value="__BASE__"]');
+        if (baseOpt) baseOpt.textContent = `At Base (${chosenBase})`;
+        $("ob-truck-city").value = "__BASE__";
+        $("ob-step-1").classList.add("hidden");
+        $("ob-step-2").classList.remove("hidden");
+        $("ob-step-title").textContent = "Step 2 of 2 — Add Your Fleet";
+        $("ob-dot-1").className = "w-6 h-1.5 rounded-full bg-[#25D366]";
+        $("ob-dot-2").className = "w-6 h-1.5 rounded-full bg-[#075E54]";
+      }
+    }
+
+    function renderDraftTrucks() {
+      $("ob-truck-count").textContent = String(state.draftTrucks.length);
+      if (!state.draftTrucks.length) {
+        $("ob-trucks-list").innerHTML = `<div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-3 text-center text-xs font-semibold text-slate-500">Enter your registration number below and pick a truck model preset.</div>`;
+        return;
+      }
+      $("ob-trucks-list").innerHTML = state.draftTrucks.map((t, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-2">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-slate-900 leading-snug">${escapeHtml(t.vehicle_number)} • ${escapeHtml(t.model_name || t.truck_type)}</div>
+            <div class="text-[11px] font-semibold text-slate-600">
+              ${escapeHtml(t.truck_type)} • ${Number(t.max_payload_tons || 17.5)}T Max • ${t.status === "AT_BASE" ? `At Base (${escapeHtml(t.current_empty_city)})` : `Empty in ${escapeHtml(t.current_empty_city)}`} • ${t.mileage} km/L
+            </div>
+          </div>
+          <button type="button" onclick="removeDraftTruck(${idx})" class="text-xs font-bold text-rose-600 hover:text-rose-800 px-2 py-1">Remove</button>
+        </div>`).join("");
+    }
+
+    function removeDraftTruck(idx) {
+      state.draftTrucks.splice(idx, 1);
+      renderDraftTrucks();
+    }
+
+    $("ob-truck-model").addEventListener("change", (e) => {
+      applyTruckPresetToInputs(e.target.value, "ob-truck-type", "ob-truck-payload", "ob-truck-mileage");
+    });
+
+    $("add-truck-model").addEventListener("change", (e) => {
+      applyTruckPresetToInputs(e.target.value, "add-truck-type", "add-truck-payload", "add-truck-mileage");
+    });
+
+    $("open-add-truck-btn").addEventListener("click", () => {
+      $("add-truck-num").value = "";
+      $("add-truck-base-display").value = state.profile?.home_base_city || "Hyderabad";
+      applyTruckPresetToInputs($("add-truck-model").value, "add-truck-type", "add-truck-payload", "add-truck-mileage");
+      $("add-truck-modal").classList.remove("hidden");
+      $("add-truck-num").focus();
+    });
+
+    $("close-add-truck-modal").addEventListener("click", () => {
+      $("add-truck-modal").classList.add("hidden");
+    });
+
+    $("add-truck-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const num = $("add-truck-num").value.trim().toUpperCase();
+      if (num.length < 3) {
+        showToast("Valid Registration Number daalo");
+        return;
+      }
+      const modelName = $("add-truck-model").value;
+      const preset = TRUCK_MODEL_PRESETS[modelName] || {};
+      const homeBase = state.profile?.home_base_city || "Hyderabad";
+      try {
+        const res = await fetch("/api/fleet/add-truck", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            vehicle_number: num,
+            model_name: modelName,
+            truck_type: $("add-truck-type").value || preset.truck_type,
+            max_payload_tons: parseFloat($("add-truck-payload").value) || preset.max_payload_tons,
+            mileage: parseFloat($("add-truck-mileage").value) || preset.mileage,
+            base: homeBase,
+            current_empty_city: homeBase,
+            current_city: homeBase,
+            status: "AT_BASE",
+            min_margin_km: parseFloat($("add-truck-floor").value) || 18,
+          }),
+        });
+        if (!res.ok) throw new Error("Failed to add truck");
+        const data = await res.json();
+        $("add-truck-modal").classList.add("hidden");
+        syncSessionState(data.session);
+        applyActiveTruck(data.truck.id);
+        await fetchLoads();
+        showToast(`${data.truck.vehicle_number} (${modelName}) added at ${homeBase}!`);
+      } catch (err) {
+        showToast("Truck add nahi ho paya");
+      }
+    });
+
+    // Header dropdown truck selector
+    $("truck-select").addEventListener("change", (e) => {
+      switchTruck(e.target.value);
+    });
+
+    $("ob-next-btn").addEventListener("click", () => {
+      const owner = $("ob-owner-name").value.trim();
+      const mobile = $("ob-mobile").value.trim();
+      if (owner.length < 2) {
+        showToast("Owner Name daalo");
+        return;
+      }
+      if (mobile.replace(/\D/g, "").length < 6) {
+        showToast("Valid mobile number daalo");
+        return;
+      }
+      showOnboardingStep(2);
+    });
+
+    $("ob-back-btn").addEventListener("click", () => showOnboardingStep(1));
+
+    function buildDraftTruckFromObInputs(regNumber, idxSuffix) {
+      const homeBase = $("ob-home-base").value || "Hyderabad";
+      const cityVal = $("ob-truck-city").value;
+      const isAtBase = cityVal === "__BASE__" || cityVal === homeBase;
+      const modelName = $("ob-truck-model").value;
+      const preset = TRUCK_MODEL_PRESETS[modelName] || {};
+      const resolvedCity = isAtBase ? homeBase : cityVal;
+      return {
+        id: `T${Date.now()}_${idxSuffix}`,
+        vehicle_number: regNumber,
+        model_name: modelName,
+        truck_type: $("ob-truck-type").value || preset.truck_type,
+        max_payload_tons: parseFloat($("ob-truck-payload").value) || preset.max_payload_tons || 17.5,
+        mileage: parseFloat($("ob-truck-mileage").value) || preset.mileage || 4.0,
+        base: homeBase,
+        current_empty_city: resolvedCity,
+        current_city: resolvedCity,
+        status: isAtBase ? "AT_BASE" : "EMPTY",
+        min_margin_km: parseFloat($("ob-truck-floor").value) || 18,
+      };
+    }
+
+    $("ob-add-truck-btn").addEventListener("click", () => {
+      const num = $("ob-truck-num").value.trim().toUpperCase();
+      if (num.length < 3) {
+        showToast("Registration Number daalo (jaise KA 01 AB 1234)");
+        return;
+      }
+      state.draftTrucks.push(buildDraftTruckFromObInputs(num, state.draftTrucks.length + 1));
+      $("ob-truck-num").value = "";
+      $("ob-fleet-size").value = Math.max(parseInt($("ob-fleet-size").value, 10) || 1, state.draftTrucks.length);
+      renderDraftTrucks();
+    });
+
+    $("ob-finish-btn").addEventListener("click", async () => {
+      // If user typed a vehicle number in the Quick Add box without clicking + Add, include it
+      const pendingNum = $("ob-truck-num").value.trim().toUpperCase();
+      if (pendingNum.length >= 3 && !state.draftTrucks.some((t) => t.vehicle_number === pendingNum)) {
+        state.draftTrucks.push(buildDraftTruckFromObInputs(pendingNum, state.draftTrucks.length + 1));
+        $("ob-truck-num").value = "";
+      }
+
+      if (!state.draftTrucks.length) {
+        showToast("Kam se kam 1 truck add karo");
+        return;
+      }
+
+      const payload = {
+        owner_name: $("ob-owner-name").value.trim(),
+        mobile: "+91 " + $("ob-mobile").value.trim().replace(/^\+91\s*/, ""),
+        transport_name: $("ob-transport-name").value.trim(),
+        home_base_city: $("ob-home-base").value,
+        preferred_language: $("ob-language").value,
+        fleet_size: parseInt($("ob-fleet-size").value, 10) || state.draftTrucks.length,
+        trucks: state.draftTrucks,
+      };
+
+      try {
+        const res = await fetch("/api/fleet/onboard", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("Onboarding failed");
+        const session = await res.json();
+        saveProfileToLocalStorage(session.profile, session.active_truck_id, session.todays_fleet_bachat || 0);
+        enterAppWithSession(session);
+        showToast(`Fleet ready: ${session.profile.transport_name}!`);
+      } catch (err) {
+        showToast("Fleet save karne mein error aaya");
+      }
+    });
+
+    $("profile-btn").addEventListener("click", () => {
+      const p = state.profile;
+      if (!p) return;
+      $("profile-modal-title").textContent = p.transport_name;
+      $("profile-modal-body").innerHTML = `
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-1 text-xs">
+          <div><span class="font-bold text-slate-500">Owner:</span> <span class="font-extrabold text-slate-900">${escapeHtml(p.owner_name)}</span></div>
+          <div><span class="font-bold text-slate-500">Mobile:</span> <span class="font-bold text-slate-800">${escapeHtml(p.mobile)}</span></div>
+          <div><span class="font-bold text-slate-500">Home Base:</span> <span class="font-bold text-emerald-700">${escapeHtml(p.home_base_city)}</span> • <span class="font-bold text-slate-500">Language:</span> ${escapeHtml(p.preferred_language)} • <span class="font-bold text-slate-500">Fleet:</span> ${p.fleet_size} trucks</div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-slate-700 uppercase">Registered Trucks (${p.trucks.length})</div>
+          ${p.trucks.map((t) => `
+            <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+              <div>
+                <div class="font-extrabold text-slate-900">${escapeHtml(t.vehicle_number)} • ${escapeHtml(t.truck_type)}</div>
+                <div class="text-slate-600 font-medium">${escapeHtml(t.status || "EMPTY")} • ${escapeHtml(t.current_city || t.current_empty_city)} • ${t.mileage} km/L • Floor ₹${t.min_margin_km}/km</div>
+              </div>
+              <button type="button" onclick="document.getElementById('profile-modal').classList.add('hidden'); switchTruck('${escapeHtml(t.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-bold border border-emerald-200">
+                Select
+              </button>
+            </div>`).join("")}
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-2">
+          <button id="edit-fleet-btn" type="button" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">
+            Edit Fleet Details
+          </button>
+          <button id="logout-btn" type="button" class="py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
+            Logout
+          </button>
+        </div>
+      `;
+      $("profile-modal").classList.remove("hidden");
+
+      $("edit-fleet-btn").onclick = () => {
+        $("profile-modal").classList.add("hidden");
+        showOnboardingScreen(state.profile);
+      };
+      $("logout-btn").onclick = async () => {
+        $("profile-modal").classList.add("hidden");
+        localStorage.removeItem(STORAGE_KEY);
+        state.profile = null;
+        state.activeTruckId = null;
+        state.todaysBachat = 0;
+        state.bookedRoiLog = [];
+        state.draftTrucks = [];
+        await fetch("/api/fleet/logout", { method: "POST" });
+        showOnboardingScreen(null);
+        showToast("Logged out");
+      };
+    });
+
+    async function bootstrapApp() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (savedRaw) {
+          const saved = JSON.parse(savedRaw);
+          if (saved?.profile?.trucks?.length) {
+            if (Array.isArray(saved.bookedRoiLog)) {
+              state.bookedRoiLog = saved.bookedRoiLog;
+            }
+            const res = await fetch("/api/fleet/onboard", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                ...saved.profile,
+                active_truck_id: saved.activeTruckId,
+                booked_trips: state.bookedRoiLog,
+              }),
+            });
+            if (res.ok) {
+              const session = await res.json();
+              if (typeof saved.todaysBachat === "number" && !session.todays_fleet_bachat) {
+                session.todays_fleet_bachat = saved.todaysBachat;
+              }
+              enterAppWithSession(session);
+              return;
+            }
+          }
+        }
+        const sessRes = await fetch("/api/fleet/session");
+        const sess = await sessRes.json();
+        if (sess.logged_in && sess.profile) {
+          enterAppWithSession(sess);
+          return;
+        }
+      } catch (err) {
+        console.warn("Session bootstrap warning:", err);
+      }
+      showOnboardingScreen(null);
+    }
+
+    // Initial boot
+    bootstrapApp();
+  </script>
+</body>
+</html>

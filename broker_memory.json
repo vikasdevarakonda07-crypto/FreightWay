@@ -1,0 +1,146 @@
+{
+  "sharma transport": {
+    "broker_name": "Sharma Transport",
+    "tag": "Fast Pay",
+    "avg_pay_days": 2,
+    "note": "UPI / cash within 48h",
+    "trust_status": "trusted",
+    "trips": 4,
+    "updated_by_user": true
+  },
+  "raju logistics": {
+    "broker_name": "Raju Logistics",
+    "tag": "Avoid",
+    "avg_pay_days": 38,
+    "note": "Frequent 35+ day delays",
+    "trust_status": "risky",
+    "trips": 3,
+    "updated_by_user": true
+  },
+  "deccan freight": {
+    "broker_name": "Deccan Freight",
+    "tag": "Delayed",
+    "avg_pay_days": 7,
+    "note": "Bank transfer in ~7 days",
+    "trust_status": "neutral",
+    "trips": 2,
+    "updated_by_user": true
+  },
+  "siddheshwar carriers": {
+    "broker_name": "Siddheshwar Carriers",
+    "tag": "Fast Pay",
+    "avg_pay_days": 2,
+    "note": "Verified on-time cash/UPI",
+    "trust_status": "trusted",
+    "trips": 5,
+    "updated_by_user": true
+  },
+  "pandharpur freight": {
+    "broker_name": "Pandharpur Freight",
+    "tag": "Avoid",
+    "avg_pay_days": 35,
+    "note": "Heavy POD credit delay",
+    "trust_status": "risky",
+    "trips": 2,
+    "updated_by_user": true
+  },
+  "nandi roadlines": {
+    "broker_name": "Nandi Roadlines",
+    "tag": "Fast Pay",
+    "avg_pay_days": 2,
+    "note": "Consistent prompt UPI",
+    "trust_status": "trusted",
+    "trips": 6,
+    "updated_by_user": true
+  },
+  "hosur highway cargo": {
+    "broker_name": "Hosur Highway Cargo",
+    "tag": "Avoid",
+    "avg_pay_days": 36,
+    "note": "Late balance settlement",
+    "trust_status": "risky",
+    "trips": 3,
+    "updated_by_user": true
+  },
+  "gulbarga cement carriers": {
+    "broker_name": "Gulbarga Cement Carriers",
+    "tag": "Fast Pay",
+    "avg_pay_days": 2,
+    "note": "Same/next-day UPI",
+    "trust_status": "trusted",
+    "trips": 5,
+    "updated_by_user": true
+  },
+  "tandur quarry logistics": {
+    "broker_name": "Tandur Quarry Logistics",
+    "tag": "Avoid",
+    "avg_pay_days": 34,
+    "note": "30+ day POD settlement",
+    "trust_status": "risky",
+    "trips": 2,
+    "updated_by_user": true
+  },
+  "apex cargo movers": {
+    "broker_name": "Apex Cargo Movers",
+    "tag": "Fast Pay",
+    "avg_pay_days": 2,
+    "note": "",
+    "trust_status": "trusted",
+    "trips": 12,
+    "updated_by_user": true
+  },
+  "mumbai express carriers": {
+    "broker_name": "Mumbai Express Carriers",
+    "tag": "Fast Pay",
+    "avg_pay_days": 2,
+    "note": "",
+    "trust_status": "trusted",
+    "trips": 1,
+    "updated_by_user": true
+  },
+  "hyderabad freight links": {
+    "broker_name": "Hyderabad Freight Links",
+    "tag": "Delayed",
+    "avg_pay_days": 7,
+    "note": "",
+    "trust_status": "neutral",
+    "trips": 1,
+    "updated_by_user": true
+  },
+  "shree balaji logistics": {
+    "broker_name": "Shree Balaji Logistics",
+    "tag": "Avoid",
+    "avg_pay_days": 34,
+    "note": "",
+    "trust_status": "risky",
+    "trips": 3,
+    "updated_by_user": true
+  },
+  "whatsapp broker": {
+    "broker_name": "WhatsApp Broker",
+    "tag": "Delayed",
+    "avg_pay_days": 7,
+    "note": "",
+    "trust_status": "neutral",
+    "trips": 1,
+    "updated_by_user": true
+  },
+  "shahabad stone freight": {
+    "broker_name": "Shahabad Stone Freight",
+    "tag": "Delayed",
+    "avg_pay_days": 8,
+    "note": "",
+    "trust_status": "neutral",
+    "trips": 1,
+    "updated_by_user": true
+  },
+  "deccan cargo": {
+    "broker_name": "Deccan Cargo",
+    "tag": "Fast Pay",
+    "avg_pay_days": 2,
+    "note": "",
+    "trust_status": "trusted",
+    "trips": 5,
+    "updated_by_user": true
+  }
+}

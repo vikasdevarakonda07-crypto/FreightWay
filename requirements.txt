@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+sie-sdk
+groq
+python-dotenv
+python-multipart
